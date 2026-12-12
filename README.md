@@ -6,6 +6,28 @@
 
 Learnwise brings a student's class timetable, Google Classroom materials, independent courses and revision history into one dashboard. This Introduction to AI project explores how a small model can adjust practice as a student answers questions.
 
+## Screenshots
+
+These screens use a demo profile with fictional classes, tasks and course notes.
+
+### Plan the week
+
+A student has booked the 9:00–9:50 slot to build a counter. The remaining periods show which class comes next.
+
+![Weekly dashboard with a checked-in Verilog task and two free periods](docs/screenshots/dashboard.webp)
+
+### Choose a practice activity
+
+The library keeps semester subjects and independent skills together. Digital Logic has two units ready for quizzes, flashcards or practice papers.
+
+![Practice library with three subjects, Verilog HDL and two paper formats](docs/screenshots/practice.webp)
+
+### Test recall
+
+The first question turns a passage about flip-flops into a multiple-choice exercise.
+
+![Digital Logic practice session showing question one of five](docs/screenshots/quiz.webp)
+
 ## Advantages for students
 
 | Student need | How Learnwise helps |
