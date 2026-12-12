@@ -1,0 +1,128 @@
+:root{color-scheme:dark;--ink:#fafafa;--muted:#a4a4a7;--green:#eee;--lime:#fff;--edge:#292929;--panel:#0c0c0c}
+body{background:#000;color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{color:#111;background:#eee}
+#scrollMeter{background:#fff;height:2px;z-index:20}
+body main{max-width:1300px;margin:auto;padding:42px clamp(16px,4vw,58px) 70px}
+body:not(.welcome) #rail{position:sticky;inset:12px auto auto;margin:16px auto 0;display:block;width:max-content;max-width:calc(100% - 24px);padding:6px;border-radius:38px;border:1px solid #252525;background:#050505f2;backdrop-filter:blur(18px);box-shadow:0 9px 35px #0009;z-index:5;overflow:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
+#rail nav{display:flex;gap:3px;width:max-content}
+#rail button{display:flex;width:auto;color:#aaa;white-space:nowrap;margin:0;padding:10px 17px;font-weight:600}
+#rail button:hover,#rail .on{background:#1e1e1e;color:#fff}
+#rail button.primary{background:white;color:black}
+#top h1{font-size:clamp(36px,5vw,66px);letter-spacing:-.058em;line-height:1.12;font-weight:720;margin-bottom:7px}
+#top h1:after{content:'.';color:#666}
+#top small,.eyebrow{font:12px/1.55 ui-monospace,Consolas,monospace;letter-spacing:.055em;color:#aaa}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em}
+h2{letter-spacing:-.035em;font-size:23px}
+h3{line-height:1.4}
+.card,dialog,.date,.hero{background:var(--panel);color:#fafafa;border:1px solid var(--edge);box-shadow:none}
+dialog{max-height:87dvh;overflow:auto;box-shadow:0 22px 85px #000b}
+dialog::backdrop{background:#000b;backdrop-filter:blur(8px)}
+button,.pill,.date,.outline,.backBtn{border-radius:50px}
+button,.outline,.backBtn,.free button,.gapChip{background:#101010;color:#eee;border:1px solid #333}
+button:hover,.outline:hover,.free button:hover,.gapChip:hover{background:#242424;border-color:#696969}
+button.primary,.carousel .taskRow:first-child button,.weekStrip button.primary small{background:#fff;color:#090909;border-color:#fff}
+button.primary:hover{background:#dedede;border-color:#dedede}
+button.link,.carousel .taskRow:first-child button.link{background:transparent;color:#dedede;border-color:transparent}
+button.link:hover{color:white;text-decoration:underline}
+input,select,textarea{background:#121212;border:1px solid #383838;color:#fafafa;accent-color:white}
+input[type=checkbox]{accent-color:white}
+input::file-selector-button,.drop input::file-selector-button{border:0;border-radius:24px;background:#fff;color:#111;padding:10px 14px;margin-right:9px}
+:focus-visible{outline:2px solid white;outline-offset:3px}
+.row,.stats>div+div,.uploadRow,.docList>div,#paper h3{border-color:#292929}
+#notice:not(:empty),.pill,.agenda .pill,.good,.bad,.example,.free,.classBlock,.courseDocs summary,.courseDocs details+details summary,.drop,.past .taskRow,.past .finished,.taskRow,.carousel .taskRow:first-child{color:#f4f4f4;background:#171717;border:1px solid #303030}
+.bad{border-style:dashed}
+.carousel .taskRow:first-child{background:linear-gradient(120deg,#212121,#101010)}
+.carousel .taskRow:first-child small,.docList a,.agenda summary,.desk h2,.tag,#paper p,.welcome .starter svg{color:#ddd}
+.agenda{border:1px solid var(--edge)}
+.track{height:4px;background:#303030}
+.track i,.bar div{background:#eee}
+.bars{background:none;border-color:#333}
+.tile{background:#222!important;color:#fff}
+.drop{border:1px dashed #737373}
+.drop:hover,.drop:focus-within{background:#222;border-color:#eee}
+hr{border:0;border-top:1px solid var(--edge)}
+.menuList{display:grid;gap:9px;margin-top:20px}
+.menuList button{justify-content:flex-start}
+.freeWeek{margin-bottom:20px}
+.freeWeek .spread{flex-wrap:wrap}
+.freeWeek .tools{margin:0}
+.freeWeek h2{font-size:29px}
+.freeWeek .range{margin:10px 0 17px}
+.range p{font-size:14px}
+.range button{font-size:12px;padding:7px 12px}
+.gapDay,.courseRow{display:flex;gap:14px;align-items:center;border-top:1px solid #242424;padding:14px 0}
+.gapDay:last-child{padding-bottom:0}
+.dayName{justify-content:space-between;min-width:89px;padding:9px 12px;background:transparent;border-color:transparent}
+.dayName span{color:#999;font-weight:400}
+.isToday .dayName,.isToday .dayName span{background:#fff;color:#111}
+.gapSet{display:flex;flex-wrap:wrap;gap:7px}
+.gapChip{font-size:13px;font-variant-numeric:tabular-nums;gap:7px;padding:8px 12px;font-weight:500;color:#ddd;background:#161616}
+.gapChip span{color:#999;font-size:16px}
+.gapChip:hover,.gapChip:hover span{background:white;color:#111}
+.courseRow button{flex:none;padding:9px 12px;font-size:13px}
+.courseRow h3{font-size:15px;margin-bottom:4px}
+.welcome #top{width:max-content;max-width:100%;margin:0 auto;border:1px solid var(--edge);border-radius:50px;padding:9px 16px}
+.welcome #top .brand{font-size:18px}
+.welcome #top .brand svg{width:23px}
+.welcome .hero.splash{background:transparent;border:0;text-align:center;padding:clamp(60px,9vw,140px) 0 60px}
+.welcome .hero.splash>div{width:100%}
+.welcome .splash .eyebrow{display:inline-block;border:1px solid #3c3c3c;border-radius:36px;padding:9px 20px;background:#0a0a0a;box-shadow:0 0 25px #ffffff0d;font-size:11px;color:#eee}
+.welcome .splash h1{font-size:clamp(49px,12vw,144px);line-height:1;letter-spacing:-.075em;margin:27px auto 21px}
+.splash h1 span{color:#535353}
+.welcome .splash p{max-width:650px;font-size:clamp(18px,2vw,24px);line-height:1.4;color:#ddd;margin:0 auto 28px;letter-spacing:-.02em}
+.welcome .access{display:grid;justify-items:center;max-width:420px;margin:auto}
+.welcome .access button{font-size:15px;padding:15px 28px}
+.welcome .access small{color:#999;font-size:13px}
+@media(max-width:740px){
+ body main{padding-top:26px}
+ #rail button{padding:9px 12px;font-size:13px}
+ #rail nav button.primary{position:sticky;right:0;box-shadow:-9px 0 10px #000}
+ #rail nav{padding-right:0}
+ .freeWeek .tools{gap:6px}
+ .freeWeek .tools button{padding:10px 11px;font-size:13px}
+ .gapDay{align-items:start;flex-direction:column;gap:8px}
+ .dayName{padding:4px 10px;min-width:75px}
+ .gapChip{padding:7px 9px;font-size:12px;gap:4px}
+ .courseRow{flex-wrap:wrap}
+ .courseRow .grow{min-width:140px}
+ .courseRow button svg{display:none}
+ #top .backBtn{padding:6px 12px}
+ .weekStrip button{padding-inline:0}
+ .freeWeek{padding:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ button,a,summary,input,select,.drop{transition:background-color .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s}
+ button:active,summary:active{transform:scale(.96)}
+ dialog[open],#view>*,details[open]>:not(summary){animation:reveal .26s cubic-bezier(.22,1,.36,1)}
+ .track i{transition:width .4s ease}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{body:has(#paper) *{color:black!important;background:white!important}}
+.periodDay{flex:1;min-width:0}
+.periodDay summary{color:#aaa;font-size:13px;margin-top:10px}
+.periodDay details[open] summary{margin-bottom:10px}
+.gapDay{align-items:flex-start}
+.periodTile,.periodTask{border-radius:15px;min-width:185px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:13px 16px;overflow-wrap:anywhere;max-width:100%}
+.periodTile{background:#161616}
+.periodTile:hover{background:#282828;border-color:#999}
+.periodTile small{font-size:12px;letter-spacing:.01em;font-weight:400}
+.periodTask,.agenda .taskRow:not(.finished),.agenda .carousel .taskRow:first-child{background:#fafafa;color:#111;position:relative;border:1px solid #bbb}
+.periodTask{min-width:250px;max-width:100%;padding-top:14px}
+.periodTask>small,.agenda .taskRow .when{padding-right:84px}
+.periodTask strong{font-size:17px}
+.periodTask small,.agenda .taskRow:not(.finished) small,.agenda .carousel .taskRow:first-child small{color:#525252}
+.agenda .taskRow:not(.finished) :is(h3,b),.agenda .carousel .taskRow:first-child :is(h3,b){color:#111}
+.taskRow{position:relative}
+.taskButtons{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:5px}
+.taskButtons button{padding:7px 12px}
+.taskButtons button.primary,.agenda .taskRow .taskButtons button.primary{background:#111;color:white}
+.taskButtons button.link,.agenda .taskRow .taskButtons button.link{color:#222}
+.removeTask,.agenda .taskRow button.removeTask{position:absolute;right:7px;top:7px;padding:5px 8px;font-size:13px;color:inherit;background:transparent;border:1px solid #8886;gap:3px}
+.removeTask:hover,.agenda .taskRow button.removeTask:hover{background:#444;color:white}
+.periodTask.checked{background:#242424;color:#eee;border-color:#555}
+.periodTask.checked small{color:#ccc}
+.periodTask.checked strong{text-decoration:line-through}
+.dayTask{margin:10px 0}
+.agenda .taskRow{padding-top:40px}
+.range .turn button{font-size:13px;padding:8px 13px}
+@media(max-width:740px){.periodDay,.periodTask,.periodTile{width:100%;min-width:0}.dayTask{width:100%}.agenda .taskRow{padding-top:41px}.periodDay .gapSet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}}

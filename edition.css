@@ -1,0 +1,54 @@
+[hidden]{display:none!important}
+.weekPanel .eyebrow{margin-bottom:12px}
+.weekPanel .spread{flex-wrap:wrap}
+.weekPanel .measures{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px;padding:18px 0;margin-top:14px;border-block:1px solid var(--edge)}
+.measures b{display:block;font-size:24px;letter-spacing:-1px}
+.measures small{display:block}
+.dayRow{border-top:1px solid var(--edge)}
+.dayRow>summary{display:flex;align-items:center;gap:16px;padding:18px 0;list-style:none;cursor:pointer}
+.dayRow>summary::-webkit-details-marker{display:none}
+.dayRow>summary strong{font-size:18px;letter-spacing:-.4px;flex:1}
+.dayRow>summary em{color:#c6c6c6;font-style:normal;font-size:13px}
+.dayRow>summary small{font-size:15px;font-variant-numeric:tabular-nums}
+.dayRow>summary:after{content:'+';font-size:22px;line-height:1}
+.dayRow[open]>summary:after{content:'−'}
+.dayRow .periodDay{padding:10px 0 22px}
+.dayTools{display:flex;justify-content:flex-end}
+.courseRow{flex-wrap:wrap;gap:7px}
+.courseRow .grow{min-width:150px}
+.shortcuts{gap:8px}
+.shortcuts button{padding:10px 16px}
+.resourceLink{display:inline-block;color:white;text-decoration:underline;text-underline-offset:4px}
+.resourcePicker,.durations{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.durations .link{border-color:#444;padding:7px 12px}
+.passage{padding:14px 0;border-bottom:1px solid #333}
+#practiceFeedback:not(:empty){padding:14px;border-radius:12px;color:#fff;background:#242424}
+#practiceFeedback:empty{display:none}
+.deck{max-width:760px;margin:auto}
+.stage{perspective:1200px}
+button.flipCard,button.flipCard:hover,button.flipCard:active{display:grid;grid-template-columns:1fr;transform-style:preserve-3d;transform:rotateY(0deg);background:transparent;border:0;border-radius:0;width:100%;padding:0;margin:0;text-align:center;cursor:pointer}
+button.flipCard.turned{transform:rotateY(180deg)}
+.face{grid-area:1/1;width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:25px;padding:clamp(16px,5vw,40px);min-height:300px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid #363636;border-radius:20px;background:radial-gradient(ellipse at top,#242424,#101010);overflow-wrap:anywhere}
+.face strong{font-size:clamp(18px,2.4vw,28px);letter-spacing:-.02em}
+.face.reverse{transform:rotateY(180deg);background:#f8f8f8;color:#111}
+.reverse small{color:#444}
+#ratings{justify-content:center}
+@media(prefers-reduced-motion:no-preference){
+button.flipCard{transition:transform .53s cubic-bezier(.2,.66,.21,1)}
+@keyframes lift{from{opacity:0;transform:perspective(900px) translateZ(-80px) rotateX(7deg)}to{opacity:1;transform:perspective(900px) translateZ(0) rotateX(0)}}
+.welcome .splash h1,dialog[open],.chapter[open]>.periodDay,.example{animation:lift .43s cubic-bezier(.21,.76,.21,1)}
+.starter .card,.studyChoice,.periodTile,.agenda .taskRow{transition:transform .25s ease-out,box-shadow .25s,border-color .25s}
+@media(hover:hover){
+.starter .card:hover,.studyChoice:hover,.periodTile:hover,.agenda .taskRow:hover{transform:perspective(920px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(5px);box-shadow:0 10px 30px #0008;border-color:#777}
+}
+}
+@media(max-width:650px){.weekPanel .turn button{font-size:12px;padding:8px 10px}.weekTools .tools{margin:0 0 12px}.measures b{font-size:20px}.weekPanel .measures{grid-template-columns:1fr 1fr}.dayRow>summary{gap:8px}.dayRow>summary em{font-size:11px}.dayRow>summary strong{font-size:15px}.shortcuts button{font-size:12px;padding:10px 11px}.studyChoice .tools{gap:6px}.studyChoice button{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes unfoldMark{0%,100%{transform:perspective(150px) rotateY(0) rotateX(0)}40%{transform:perspective(150px) rotateY(32deg) rotateX(18deg) translateZ(9px)}70%{transform:perspective(150px) rotateY(-25deg) rotateX(-9deg)}}
+.welcome .brand svg{animation:unfoldMark 6s ease-in-out infinite;transform-origin:center}
+.welcome .access button{transition:transform .22s,box-shadow .22s}
+.welcome .access button:hover{transform:perspective(600px) translateZ(8px) rotateX(6deg);box-shadow:0 8px 28px #fff2}
+button:not(.flipCard):active{transform:perspective(700px) translateZ(-14px) rotateX(4deg)}
+}
+
+.policyLinks{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin:30px 0 0;padding:18px 0;border-top:1px solid #282828}.policyLinks a{font-size:14px;font-weight:500;color:#ccc;text-underline-offset:4px}.policyLinks a:hover{color:white}@media print{.policyLinks{display:none}}

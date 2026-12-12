@@ -1,0 +1,102 @@
+.mobile{display:none}
+aside .extra{padding-top:21px}
+aside button{padding:10px 12px;margin-bottom:3px}
+aside .bottom{padding-top:10px}
+aside .brand{margin-bottom:27px}
+.weekStrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:4px 0 18px}
+.weekStrip button{flex-direction:column;padding:11px 2px;gap:2px}
+.weekStrip b{font-size:23px}
+.weekStrip .primary small{color:var(--lime)}
+.free{background:#e0f5e9;padding:12px 16px!important;border-radius:14px;margin:10px 0}
+.free button{background:white}
+.card input:not([type=checkbox]){display:block;margin-top:7px}
+#notice:not(:empty){padding:14px 18px;border-radius:12px;background:#ffedcf;margin-bottom:16px}
+.welcome .starter h3{font-size:18px;margin-top:12px}
+.welcome .starter svg{color:#176c55;width:26px;height:26px}
+.welcome .splash{background:linear-gradient(115deg,#e2f8ed,#bce6cf)}
+.welcome canvas{right:0}
+.welcome .splash h1{font-size:clamp(37px,4.6vw,66px)}
+.welcome .access small{margin:9px 0}
+.welcome .splash{padding:clamp(27px,4vw,58px)}
+.welcome .access button{margin:4px 0}
+@media(max-width:950px){.mobile{display:inline-flex}}
+@media(max-width:650px){
+.weekStrip{gap:3px}
+.weekStrip small{font-size:10px}
+.weekStrip button{font-size:12px}
+.stats b{font-size:16px}
+.welcome .splash canvas{top:10px;width:30%;height:120px}
+.welcome .splash h1{font-size:31px;margin-top:6px}
+.welcome .pill{display:none}
+.row.free{flex-wrap:wrap}
+}
+.unitPick{width:auto;accent-color:#123b34}
+#view .card{overflow-wrap:anywhere;min-width:0}
+#paper h3{padding-top:1em;border-top:1px solid #cedbd5}
+#paper p{color:#213f38}
+#paper .examQ{break-inside:avoid}
+#paper .examQ p{margin-top:4px}
+#unitStatus:empty,#notice:empty{display:none}
+@media print{
+ body:has(#paper) :is(#rail,#top,#notice,#paper .tools,#paper details){display:none!important}
+ body:has(#paper),body:has(#paper) main,#paper{display:block!important;margin:0!important;padding:0!important;width:100%!important;background:white!important;box-shadow:none;border:none}
+ #paper h3{break-after:avoid}
+ #paper p{font-size:11pt;line-height:1.35}
+}
+#scrollMeter{height:4px;position:fixed;inset:0 0 auto;z-index:10;background:linear-gradient(90deg,#bce773,#14a780,#164b43);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.backBtn{background:white;border:1px solid var(--edge);padding:9px 13px}
+.agenda{margin-bottom:20px;border-top:4px solid #18765e}
+.agenda .pill{vertical-align:middle;margin-left:6px;background:#e0f5e9}
+.carousel{display:flex;overflow-x:auto;gap:14px;padding:16px 0 10px;scroll-snap-type:x proximity;scrollbar-color:#69a590 #eaf1eb;scrollbar-width:thin}
+.taskRow{display:flex;align-items:center;gap:18px;padding:17px;border-radius:16px;background:#f2f7ef;border:1px solid #deead9}
+.carousel .taskRow{display:grid;grid-template-rows:auto 1fr auto;align-items:start;flex:0 0 clamp(270px,40%,430px);scroll-snap-align:start;gap:12px}
+.carousel .taskRow:only-child{display:flex;align-items:center;flex-basis:100%}
+.carousel .taskRow:first-child{background:linear-gradient(115deg,#143d35,#195844);color:white;border:none}
+.carousel .taskRow:first-child :is(h3,b){color:white}
+.carousel .taskRow:first-child small{color:#d2e9df}
+.carousel .taskRow:first-child button{color:#153c33;background:#ddf7a2}
+.carousel .taskRow:first-child .link{background:transparent;color:white}
+.taskRow small,.docList small,.uploadRow small{display:block;margin-top:4px}
+.taskRow .tools,.uploadRow .tools{margin:0;gap:6px}
+.taskRow h3{font-size:19px;line-height:1.3}
+.agenda details{margin-top:10px}
+.agenda summary,.courseDocs summary, .desk h2{font-weight:650;color:#195844}
+.past,.docList{overflow:auto;max-height:260px;margin-top:8px}
+.past .taskRow{margin-top:6px;background:#fff6e8}
+.past .finished{background:#f3f7f4}
+.desk{display:grid;grid-template-columns:minmax(270px,34%) minmax(0,1fr);align-items:start;gap:24px}
+.desk select,.drop input{width:100%;display:block;margin-top:6px}
+.desk #notes{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.studyRoom .sources{order:-1;margin-top:0}
+.studyRoom{align-items:start}
+.drop{border:2px dashed #80ba9e;display:block;padding:18px;color:#104f3e;border-radius:14px;background:#edf9ee;cursor:pointer}
+.drop:hover,.drop:focus-within{border-color:#18644e;background:#e3f6df}
+.drop input[type=file]{border:0;padding:5px 0;background:none;font-size:13px}
+.drop input::file-selector-button{background:#145343;color:white;border:0;border-radius:9px;padding:10px 13px;cursor:pointer;margin-right:10px}
+.uploadRow,.docList>div{padding:11px 4px;border-bottom:1px solid var(--edge)}
+.courseDocs details{margin:10px 0;border:1px solid var(--edge);border-radius:13px;overflow:hidden}
+.courseDocs summary{padding:13px;background:#e3f5ed}
+.courseDocs details+details summary{background:#fff0d9;color:#764816}
+.courseDocs summary b{float:right;background:white;padding:0 10px;border-radius:12px}
+.docList{padding:0 14px 10px;max-height:200px}
+.docList a{color:#165c4c;text-underline-offset:3px}
+#fileState:empty{display:none}
+@media(max-width:740px){
+ .desk{grid-template-columns:minmax(0,1fr)}
+ .carousel .taskRow{flex-basis:90%}
+ .carousel .taskRow:only-child,.taskRow{display:grid;gap:10px}
+ #top{flex-wrap:wrap;gap:8px}
+ #top .grow{flex-basis:100%}
+ #top h1{font-size:29px}
+ .agenda .pill{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+ #view>section,#view>div,dialog[open],.docList{animation:reveal .22s ease-out}
+ .carousel,.docList{scroll-behavior:smooth}
+ button:hover{transform:translateY(-1px)}
+ button:active{transform:scale(.98)}
+ .drop{transition:background .2s,border-color .2s}
+}
+@media print{#scrollMeter{display:none}}
+.turn{display:flex;gap:6px;align-items:center}.turn .outline{font-size:24px;padding:2px 13px;line-height:1.5}.agenda .spread{flex-wrap:wrap}.carousel .grow{width:100%}
