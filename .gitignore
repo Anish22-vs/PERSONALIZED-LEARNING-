@@ -1,0 +1,25 @@
+# Local installs, builds and hosting state
+node_modules/
+public/
+.vercel/
+coverage/
+*.log
+.DS_Store
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+client_secret*.json
+credentials*.json
+token*.json
+*.pem
+*.key
+
+# Student exports and local study resources
+learnwise.json
+Learnwise-study*.json
+uploads/
+private/
+*.pdf
+*.zip
