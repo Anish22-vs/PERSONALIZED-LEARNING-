@@ -63,9 +63,7 @@ function welcome(){
  <p>Plan your week around your classes. Make time for skills, revision and the work you want to finish.</p>
  <div class="access">
  ${googleClientId?`<button class="primary" id="googleLogin" onclick="authClient.requestAccessToken({prompt:'select_account'})" disabled>Continue with Google</button>
- <small>Sync your private planner with Drive and connect Classroom.</small>
- <button class="outline" id="sessionLogin" onclick="limitedClient.requestAccessToken({prompt:'select_account'})" disabled>Google sign-in without sync</button>
- <small>For students without Classroom access. Starts empty and clears on refresh.</small>`:'Google sign-in is unavailable.'}
+ <small>Sync your private planner with Drive and connect Classroom.</small>`:'Google sign-in is unavailable.'}
  ${link('Privacy and access','privacyInfo()')}
  </div>
  </div></section>

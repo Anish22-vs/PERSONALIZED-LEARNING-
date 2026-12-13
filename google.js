@@ -2,7 +2,7 @@
 // go directly from this browser to Google, including the private planner file.
 const scopes=['openid','email','profile',...['classroom.courses.readonly','classroom.coursework.me.readonly',
  'classroom.courseworkmaterials.readonly','classroom.announcements.readonly','drive.appdata'].map(v=>'https://www.googleapis.com/auth/'+v)]
-let limitedClient,authorising=false,sessionChanged=false
+let authorising=false,sessionChanged=false
 let authClient,token='',driveId='',fileVersion='',googleUser='',available=[],dirty=false,writing=false,saveIssue='',syncAllowed=false
 function loadGoogle(){
  if(!googleClientId)return
@@ -10,14 +10,9 @@ function loadGoogle(){
  script.src='https://accounts.google.com/gsi/client'
  script.onload=()=>{
   authClient=google.accounts.oauth2.initTokenClient({
-   client_id:googleClientId,scope:scopes.join(' '),include_granted_scopes:false,callback:r=>authorised(r,false),
+   client_id:googleClientId,scope:scopes.join(' '),include_granted_scopes:false,callback:authorised,
    error_callback:()=>message('Google sign-in closed. You can try again.')
   })
-  limitedClient=google.accounts.oauth2.initTokenClient({
-   client_id:googleClientId,scope:'openid email profile',include_granted_scopes:false,
-   callback:r=>authorised(r,true),error_callback:()=>message('Google sign-in closed. Try again.')
-  })
-  if($('sessionLogin'))$('sessionLogin').disabled=false
   const b=$('googleLogin')
   if(b)b.disabled=false
  }
@@ -30,9 +25,9 @@ async function googleRequest(url,opts={}){
  if(!response.ok)throw Error('Google returned '+response.status+'. Check the selected school account and granted permissions.')
  return response.json()
 }
-async function authorised(response,limited=false){
+async function authorised(response){
  if(authorising)return
- if(response.error||!response.access_token){message('Google access was not granted. Try Google session access without Classroom.');return}
+ if(response.error||!response.access_token){message('Google access was not granted. Try signing in again with your Google account.');return}
  authorising=true
  try{
   const candidate=response.access_token
@@ -41,7 +36,7 @@ async function authorised(response,limited=false){
   const identity=await res.json()
   if(!identity.sub||typeof identity.sub!=='string')throw Error('Google could not confirm your account.')
   if(googleUser){
-    if(identity.sub!==googleUser||!syncAllowed||limited)throw Error('Reconnect with the original account. To change accounts, exit first.')
+    if(identity.sub!==googleUser||!syncAllowed)throw Error('Reconnect with the original account. To change accounts, exit first.')
     token=candidate
     if(dirty)await flush()
     await fetchCourses()
@@ -49,11 +44,11 @@ async function authorised(response,limited=false){
   }
   message('Opening your semester…')
   driveId='';fileVersion='';lastSnapshot='';available=[];pdfAccess=null
-  token=limited?'':candidate
-  const profile=limited?fresh(identity.given_name||identity.name||'Student'):await readDrive(identity)
+  token=candidate
+  const profile=await readDrive(identity)
   if(!profile||!profile.plan||!Array.isArray(profile.plan.slots))throw Error('Unable to open planner. Your saved data was left unchanged.')
   googleUser=identity.sub
-  syncAllowed=!limited
+  syncAllowed=true
   enter(profile)
   if(syncAllowed)await fetchCourses()
  }catch(e){
@@ -194,8 +189,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted&&googleUser)location.reloa
 function privacyInfo(){
  dialogBox('Privacy and access',`<div class="stack">
  <p>Sign in with your own Google account. Learnwise uses your Google identifier and display name to open your workspace.</p>
- <p>With sync, Learnwise reads your Classroom courses and fetches work and materials for selected subjects. Your plans, practice passages, quiz history, notes and Notebook files are saved in Learnwise’s private app folder in your Google Drive. They are not included in the public website.</p>
- <p>Session access uses basic profile permissions only. Changes disappear on reload. Export a copy from More → Preferences if you wish to keep your plan.</p>
+ <p>Learnwise reads your Classroom courses and fetches work and materials for selected subjects. Your plans, practice passages, quiz history, notes and Notebook files are saved in Learnwise’s private app folder in your Google Drive. They are not included in the public website.</p>
  <p>Optional Drive PDF import requests broader read access. Only selected files are fetched. You can upload a PDF instead. Timetable and PDF processing runs in your browser. Text recognition downloads software from a third-party CDN.</p>
  <p>Vercel hosts the site and may process connection logs. This app has no shared student database. Files you download or export remain on your device.</p>
  <p>Use More → Exit account on shared devices. Sign out of Google separately. Manage permissions in <a href="https://myaccount.google.com/connections" target="_blank" rel="noreferrer">Google connections</a>. Manage stored app data in Google Drive settings under Manage apps.</p></div>`)
