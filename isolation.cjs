@@ -50,5 +50,13 @@ assert(!welcome.toString().includes('sessionLogin'))
 assert(welcome.toString().includes('Continue with Google'))
 assert(!loadGoogle.toString().includes('limitedClient'))
 assert.equal(localStorage.getItem('learnwise.student.local'),undefined)
+assert(schoolAccount({email_verified:true,hd:"srmap.edu.in",email:"student@srmap.edu.in"}))
+assert(!schoolAccount({email_verified:true,email:"student@srmap.edu.in"}))
+assert(!schoolAccount({email_verified:false,hd:"srmap.edu.in",email:"student@srmap.edu.in"}))
+googleUser="";user=null;syncAllowed=false;token=""
+const previousFetch=fetch;let missing=0
+globalThis.fetch=async(url,opts)=>{if(url.includes("?alt=media")&&++missing===1)return {ok:false,status:404};return previousFetch(url,opts)}
+await authorised({access_token:"A"})
+assert.equal(missing,2);assert.equal(user.notes.length,1)
 console.log('Passed simulated isolated Drive profiles, failed reads, wrong-account reconnect and synced sign-in only.')
 })()`,ctx).catch(e=>{console.error(e);process.exitCode=1})

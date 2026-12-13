@@ -3,7 +3,7 @@ const menuUI=[[0,'LayoutDashboard','Dashboard'],[1,'CalendarDays','Planner'],[10
 
 const bUI=(txt,act,cls='quiet')=>button(txt,act,cls)
 function navUI(){
-return '<div class="brand">'+icon('Layers')+'Learnwise</div><nav aria-label="Main navigation">'+menuUI.map(([id,g,n],k)=>(k===0?'<small>Workspace</small>':k===4?'<small>Learning</small>':k===7?'<small>Account</small>':'')+bUI(icon(g)+n,'go('+id+')',page===id||id===11&&[2,7,8].includes(page)?'selected':'quiet')).join('')+bUI(icon('Menu')+'More','morePages()')+'</nav><div class="userInfo"><b>'+escUI((user.name||'Student').slice(0,1).toUpperCase())+'</b><div>'+escUI(user.name||'Student')+'<small>Student workspace</small></div></div>'
+return '<div class="brand">'+icon('Layers')+'Learnwise</div><nav aria-label="Main navigation">'+visibleMenu().map(([id,g,n],k)=>(k===0?'<small>Workspace</small>':k===4?'<small>Learning</small>':k===15?'<small>Account</small>':'')+bUI(icon(g)+n,'go('+id+')',page===id||id===11&&[2,7,8].includes(page)?'selected':'quiet')).join('')+bUI(icon('Menu')+'More','morePages()')+'</nav><div class="userInfo"><b>'+escUI((user.name||'Student').slice(0,1).toUpperCase())+'</b><div>'+escUI(user.name||'Student')+'<small>Student workspace</small></div></div>'
 }
 topNav=navUI
 function workspaceHeader(){
@@ -23,7 +23,7 @@ function setFocusFromTask(i){
  go(1)
 }
 function resultsUI(q){
- const list=[...targets().map((t,i)=>[t.name,'allFiles('+i+')']),...targets().flatMap((t,i)=>unitsFor(t).map((u,k)=>[u.name,'readUnit('+i+','+k+')'])),...user.plan.slots.map((s,i)=>[(s.note||s.name)+' · '+prettyDate(s.date),"setFocusFromTask("+i+")"]),...menuUI.map(([i,g,n])=>[n,'go('+i+')'])]
+ const list=[...targets().map((t,i)=>[t.name,'allFiles('+i+')']),...targets().flatMap((t,i)=>unitsFor(t).map((u,k)=>[u.name,'readUnit('+i+','+k+')'])),...user.plan.slots.map((s,i)=>[(s.note||s.name)+' · '+prettyDate(s.date),"setFocusFromTask("+i+")"]),...visibleMenu().map(([i,g,n])=>[n,'go('+i+')'])]
  $('foundUI').innerHTML=list.filter(([n])=>n.toLowerCase().includes(q.toLowerCase().trim())).map(([n,a])=>bUI(escUI(n)+icon('ChevronRight'),"$('modal').close();"+a)).join('')||'<p>No matches. Try a course name.</p>'
 }
 window.addEventListener('keydown',e=>{if(user&&!motionTour&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!$('modal').open){e.preventDefault();lookupUI()}})
@@ -68,7 +68,7 @@ function shelfUI(){
  let list=targets().filter(t=>(t.kind==='Subject')!==skillUI)
  return `<section class="paneUI"><div class="barUI"><h2>My courses</h2>${link('Manage '+icon('ArrowRight'),skillUI?'go(12)':'go(10)')}</div><div class="switchUI">${bUI('Subjects','skillUI=false;render()',skillUI?'quiet':'onUI')}${bUI('Skills & courses','skillUI=true;render()',skillUI?'onUI':'quiet')}</div>${list.map((t,k)=>{let i=targets().indexOf(t);return '<div class="subjectUI"><div class="badgeUI tone'+k%4+'">'+icon(['Cpu','Waves','CircuitBoard','BrainCircuit'][k%4])+'</div><div><strong>'+escUI(t.name)+'</strong><small>'+escUI(t.kind)+' · '+unitsFor(t).length+' units</small></div>'+bUI('Files','allFiles('+i+')','filesUI')+'</div>'}).join('')||'<p>Choose subjects or add a skill to get started.</p>'}<div class="footUI">${bUI(icon('Plus')+(skillUI?'Add skill or course':'Add subject'),skillUI?'targetForm()':"targetForm(-1,'Subject')")}${bUI('Practice '+icon('ArrowRight'),'go(11)')}</div></section>`
 }
-function dashboard(){return highlightUI()+(!targets().length?'<div class="tools onboarding">'+button('Choose Classroom subjects','go(9)','primary')+button('Add subject',"targetForm(-1,'Subject')")+button('Upload timetable','timetable()')+'</div>':'')+'<div class="deskGrid">'+deskUI()+shelfUI()+'</div>'+plannedWork(user.plan)}
+function dashboard(){return highlightUI()+uniLinks()+(!targets().length?'<div class="tools onboarding">'+button('Choose Classroom subjects','go(9)','primary')+button('Add subject',"targetForm(-1,'Subject')")+button('Upload timetable','timetable()')+'</div>':'')+'<div class="deskGrid">'+deskUI()+shelfUI()+'</div>'+plannedWork(user.plan)}
 const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)')||{matches:true}
 let motionOn=!reduceMotion.matches, motionTour=null, lastScreen=-1, frameBook=0, pendingDir=1
 const easeScene='cubic-bezier(.16,.85,.24,1)'
@@ -123,7 +123,7 @@ function animateWorkspace(){
    })
    hero.addEventListener('pointerleave',()=>art.style.transform='')
    if(changed&&motionOn){
-    moveUI(art,[{opacity:0,transform:'perspective(800px) translate3d(56px,25px,-280px) rotateY(-48deg) rotateZ(-13deg)'},{opacity:1,transform:'perspective(800px) translate3d(0,0,0) rotateY(0) rotateZ(0)'}],975)
+    moveUI(art,[{opacity:0,transform:'perspective(800px) translate3d(56px,25px,-280px) rotateY(-48deg) rotateZ(-13deg)'},{opacity:1,transform:'perspective(800px) translate3d(0,0,0) rotateY(0) rotateZ(0)'}],690)
     turnLeaves()
    }
   }
@@ -132,8 +132,8 @@ function animateWorkspace(){
   const dir=innerWidth<720?0:pendingDir
   moveUI(document.querySelector('#top h1'),[{opacity:.1,transform:'translateY(9px)'},{opacity:1,transform:'none'}],340)
   const pieces=[...document.querySelectorAll('#view > :not(.deskGrid),.deskGrid>.paneUI')].filter(e=>e.getBoundingClientRect().height).slice(0,7)
-  pieces.forEach((el,i)=>moveUI(el,[{opacity:.15,transform:'perspective(1200px) translate3d('+(dir*23)+'px,25px,-110px) rotateX(8deg) rotateY('+dir*-7+'deg)'},{opacity:1,transform:'perspective(1200px) translate3d(0,0,0) rotateX(0) rotateY(0)'}],580,i*62))
-  document.querySelectorAll('.daysUI button,.subjectUI,.studyChoice,.weekStrip button').forEach((el,i)=>moveUI(el,[{opacity:0,transform:'perspective(600px) translateY(13px) rotateX(-38deg)'},{opacity:1,transform:'none'}],465,115+Math.min(i,12)*30))
+  pieces.forEach((el,i)=>moveUI(el,[{opacity:.15,transform:'perspective(1200px) translate3d('+(dir*23)+'px,25px,-110px) rotateX(8deg) rotateY('+dir*-7+'deg)'},{opacity:1,transform:'perspective(1200px) translate3d(0,0,0) rotateX(0) rotateY(0)'}],370,i*32))
+  document.querySelectorAll('.daysUI button,.subjectUI,.studyChoice,.weekStrip button').forEach((el,i)=>moveUI(el,[{opacity:0,transform:'perspective(600px) translateY(13px) rotateX(-38deg)'},{opacity:1,transform:'none'}],330,60+Math.min(i,8)*20))
  }
  lastScreen=page
 }
@@ -271,4 +271,3 @@ function assignmentSlot(i,k,date,start,end){
  slotForm(start,end,-1,i)
  $('note').value=work.name.slice(0,200)
 }
-welcome()

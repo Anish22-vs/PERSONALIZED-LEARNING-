@@ -2,9 +2,13 @@ let activeEvents=[],topics=[],currentTopic=0,exam=null
 function targetIndex(e){
  return targets().findIndex(x=>e.subjectId?x.id===e.subjectId:x.name.toLowerCase()===courses[e.t]?.[0].toLowerCase())
 }
+let studyCache
 function prepareStudy(){
  user.study??=[]
- topics=targets().map(t=>t.name)
+ const list=targets(),signature=JSON.stringify(list.map(t=>[t.id,t.name]))
+ if(studyCache?.events===user.events&&studyCache.count===user.events.length&&studyCache.signature===signature)return
+ studyCache={events:user.events,count:user.events.length,signature}
+ topics=list.map(t=>t.name)
  activeEvents=user.events.map(e=>({...e,t:targetIndex(e)})).filter(e=>e.t>=0)
  model=train(activeEvents,topics)
 }
@@ -74,6 +78,7 @@ function lesson(){
  <p>100 marks · 10 × 2, 6 × 5 and 5 × 10 · 21 passages</p>
  ${button('Create 100-mark paper',"buildSession('paper',100)",'primary')}</section>
  <section class="card stack sources"><h2>Add study material</h2>
+ ${button("Select PDFs & build a mock test","studioFor("+currentTopic+")","primary")}
  <label class="drop">${icon('Plus')} Upload unit PDFs<input id="unitFiles" type="file" accept="application/pdf,.pdf" multiple onchange="uploadUnits(this)"></label>
  <p role="status" id="unitStatus"></p>
  <small>English text PDFs only. Extracted passages are saved ${syncAllowed?'in your private Drive planner':'only until you refresh or close this tab'}. Original PDFs stay out of the planner.</small>
@@ -131,7 +136,7 @@ async function uploadUnits(input){
   try{results.push(file.name+' · '+storeUnit(t,file.name,await readPDF(await file.arrayBuffer())))}
   catch(e){results.push(file.name+' · '+e.message)}
  }
- if(page===8&&targets()[currentTopic]===t){render();message(results.join(' · '))}
+ if((page===8||page===14)&&targets()[currentTopic]===t){render();message(results.join(' · '))}
 }
 let pdfAccess
 function requestDrive(){
@@ -150,16 +155,21 @@ function requestDrive(){
  }}).requestAccessToken()
  })
 }
+async function bringDrive(t,f){
+
+ const access=await requestDrive()
+ const response=await fetch(drive+'/'+f.id+'?alt=media&supportsAllDrives=true',{headers:{Authorization:'Bearer '+access}})
+ if(!response.ok){pdfAccess=null;throw Error('Cannot read this file. Check access or upload a local PDF.')}
+ if(+response.headers.get('content-length')>33554432)throw Error('Split this PDF into smaller files.')
+ return storeUnit(t,f.name,await readPDF(await response.arrayBuffer()))
+}
 async function useDrive(i){
  const t=targets()[currentTopic],f=driveFiles(t)[i],status=$('unitStatus')
  status.textContent='Opening '+f.name
  try{
- const access=await requestDrive()
- const response=await fetch(drive+'/'+f.id+'?alt=media&supportsAllDrives=true',{headers:{Authorization:'Bearer '+access}})
- if(!response.ok){pdfAccess=null;throw Error('Check school permissions or upload the downloaded PDF.')}
- const result=storeUnit(t,f.name,await readPDF(await response.arrayBuffer()))
- if(page===8&&targets()[currentTopic]===t){render();message(result)}
- }catch(e){status.textContent='Could not import this file. '+e.message+' You can upload a text PDF or paste notes.'}
+ const result=await bringDrive(t,f)
+ if((page===8||page===14)&&targets()[currentTopic]===t){render();message(result)}
+ }catch(e){status.textContent='Could not import this file. '+e.message}
 }
 function buildSession(kind,total=50){
  const t=targets()[currentTopic],units=unitsFor(t)
@@ -176,7 +186,7 @@ function buildSession(kind,total=50){
  if(!candidates.length)return practiceError(kind==='retry'?'No matching mistakes. Choose adaptive mode or another unit.':'Add more distinct terms or choose recall mode.')
  const byUnit=selected.map(u=>shuffle(candidates.filter(f=>f.uid===u.id)))
  const questions=interleave(shuffle(byUnit)).slice(0,+$('length').value)
- session={questions,index:0,hits:0,d,graded:false,t:currentTopic}
+ session={expires:+$('timedMinutes')?.value?Date.now()+60000*(+$('timedMinutes').value):0,questions,index:0,hits:0,d,graded:false,t:currentTopic}
  go(7)
 }
 function reference(f){
@@ -201,7 +211,7 @@ function quiz(){
 }
 function gradeQuiz(chosen){
  const s=session
- if(s.graded)return
+ if(s.graded||timeExpired())return
  const f=s.questions[s.index]
  s.input=chosen<0?$('recall').value:f.choices[chosen]
  if(!s.input.trim())return
@@ -210,10 +220,10 @@ function gradeQuiz(chosen){
  user.events.push({subjectId:targets()[s.t].id,key:f.uid+':'+f.text,d:s.level,chosen,ok:Number(s.ok),date:day(new Date())})
  save();render()
 }
-function nextQuiz(){session.index++;session.graded=false;go(7)}
+function nextQuiz(){if(timeExpired())return;session.index++;session.graded=false;go(7)}
 function paperView(t){
  const total=exam.reduce((n,q)=>n+q.marks,0)
- const sections=total===100?{0:'A · Short answers · 20 marks',10:'B · Applications · 30 marks',16:'C · Long answers · 50 marks'}:{0:'A · Short answers · 10 marks',5:'B · Applications · 20 marks',9:'C · Long answers · 20 marks'}
+ const sections=total===10?{0:'Short answers · 10 marks'}:total===25?{0:'Applications · 25 marks'}:total===100?{0:'A · Short answers · 20 marks',10:'B · Applications · 30 marks',16:'C · Long answers · 50 marks'}:{0:'A · Short answers · 10 marks',5:'B · Applications · 20 marks',9:'C · Long answers · 20 marks'}
  return `<article id="paper" class="card stack"><div class="spread"><h2>${escapeHtml(t.name)}</h2><b>${total} marks</b></div>
  <p>Model paper · Answer all questions. Generated from selected materials for revision. Actual exam questions may differ.</p>
  <div class="tools">${button('Print / Save PDF','window.print()','primary')}${button('Choose units','openLesson('+currentTopic+')')}</div>

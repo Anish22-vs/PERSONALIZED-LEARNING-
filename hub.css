@@ -1,0 +1,57 @@
+.signals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.signals button{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:90px;padding:14px;text-align:left;border-radius:17px;background:linear-gradient(135deg,#171d1f,#101416);border:1px solid #293030}
+.signals span{min-width:0}.signals small,.signals b{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.signals small{font-size:12px;margin-bottom:6px}.signals b{font-size:14px}
+.signals svg{flex:none;box-sizing:content-box;padding:9px;border-radius:11px;background:#223831;color:#aff5dc}
+.signals button:nth-child(2) svg{background:#272a3b;color:#c9c8ff}.signals button:nth-child(3) svg{background:#372d24;color:#ffd5aa}
+.hubLine:not([hidden]){display:grid;gap:7px;padding:15px 0;border-top:1px solid #303638;overflow-wrap:anywhere}
+.hubPanel{min-width:0;align-content:start;overflow-wrap:anywhere}
+#chatFloat{position:fixed;bottom:22px;right:22px;border-radius:50%;width:52px;height:52px;background:var(--mint);color:#112422;box-shadow:0 6px 25px #0008;z-index:8}
+#chatFloat[hidden]{display:none}
+#chatFloat svg{width:24px;height:24px}
+#quizClock{position:sticky;top:8px;display:inline-block;background:var(--mint);color:#101416;border-radius:20px;padding:8px 15px;z-index:2}
+.breatheHub{margin:18px auto;border-radius:50%;width:95px;aspect-ratio:1;display:grid;place-items:center;background:#1a392f;color:var(--mint);box-shadow:0 0 0 9px #a9fada14}
+@keyframes inhaleHub{to{transform:scale(1.28);box-shadow:0 0 30px #82ffda33}}
+@media(prefers-reduced-motion:no-preference){body:not(.stillUI) .breathing{animation:inhaleHub 4s ease-in-out infinite alternate}
+body:not(.stillUI) .signals button{transition:transform .25s,border-color .2s}
+body:not(.stillUI) .signals button:hover{transform:perspective(500px) rotateX(5deg) translateY(-3px);border-color:#679c89}}
+@media(min-width:971px){#rail nav{flex-shrink:1;min-height:0;display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin;scrollbar-color:#384441 transparent}#rail nav button{min-height:33px;flex-shrink:0}#rail .userInfo{margin-top:10px}}
+@media(max-width:1140px){.signals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.signals{gap:7px}.signals button{padding:10px;gap:7px;flex-direction:column;align-items:start}.signals b{font-size:12px}.signals span{max-width:100%}.signals svg{padding:5px;width:16px;height:16px}#chatFloat{right:12px;bottom:16px;width:43px;height:43px}#quizClock{top:66px}}
+@media print{#chatFloat,#quizClock{display:none!important}}
+body.welcome{background:radial-gradient(ellipse at 23% 56%,#122a25 0%,#0c1313 32%,#090c0d 65%);min-height:100vh}
+.welcome #top{border-bottom:1px solid #ffffff12;padding:12px 0 19px;display:flex;align-items:center;justify-content:space-between}
+.welcome #top .brand{display:flex;align-items:center}
+.loginGrid{display:grid;grid-template-columns:1fr minmax(380px,460px);align-items:center;gap:6%;max-width:1070px;margin:clamp(20px,4vh,52px) auto}
+.gateBadge,.gateRule,.gateSchool small{font:600 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.65px;color:var(--mint)}
+.gateBadge:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint);margin:0 9px 2px 0}
+.introGate h1{font-size:clamp(45px,5.6vw,78px);line-height:1.04;letter-spacing:-.068em;margin:20px 0;color:#fafdfc}
+.introGate em{color:var(--mint);font-style:normal}
+.introGate p{max-width:395px;line-height:1.55;color:#b2c1bc;font-size:18px}
+.introGate .bookArt{display:block;position:static;max-width:430px;width:100%;height:auto;margin:12px auto 0;opacity:1;transform:none}
+.gateCard{padding:clamp(22px,2.5vw,34px);border-radius:26px;background:linear-gradient(130deg,#191f20,#101415);border:1px solid #303839;box-shadow:0 22px 80px #0004;color:#f7faf9}
+.gateCard h2{font-size:31px;letter-spacing:-1.2px;margin:0}
+.gateCard p{font-size:14px;margin:7px 0 16px;color:#acb7b6;line-height:1.45}
+.gateCard button,.gateCard input{border-radius:12px;min-height:46px;font-size:14px}
+.gateCard #googleLogin,.gateCard .gateGo{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:650}
+.gateHint,.officialGate{display:block;text-align:center;font-size:12px;margin:10px 0 0;color:#aebcb9}
+.gateRule{display:flex;gap:14px;align-items:center;color:#94a39f;margin:19px 0}
+.gateRule:before,.gateRule:after{content:'';flex:1;border-top:1px solid #30393b}
+.gateSchool,.gateFields,.gateCode{display:flex;align-items:center;gap:10px}
+.gateSchool h3{font-size:18px;margin:0;letter-spacing:-.6px}
+.gateSchool svg{color:var(--mint)}
+.gateSchool small{margin-left:auto;font-size:10px;background:#223b34;padding:5px 8px;border-radius:6px}
+.gateFields>div,.gateCard label{font-size:13px;font-weight:550;flex:1;display:block}
+.dummy,.gateCode input{margin:7px 0 15px;background:#0c1011;border:1px solid #313a39;color:#9faeaa;padding:13px;border-radius:11px}
+.gateCode{display:grid;grid-template-columns:1fr 44px 1.12fr;gap:8px;margin:7px 0 14px}
+.gateCode output{font:bold italic 23px/46px monospace;letter-spacing:5px;color:#c0fbe5;border-radius:11px;text-align:center;background:repeating-linear-gradient(155deg,#19352e,#19352e 8px,#2c5149 9px,#19352e 10px)}
+.gateCode button{padding:0;justify-content:center}
+.gateCode input{margin:0;min-width:0;width:100%;color:white}
+.gateGo{background:#202e2a;color:#c2f9e6;border:1px solid #41685b}
+#captchaNote:not(:empty){color:#ffbf9d;font-size:13px;padding-bottom:12px}
+.officialGate{margin-top:17px;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.gateCard{animation:arriveGate .42s ease-out}@keyframes arriveGate{from{opacity:.25;transform:perspective(900px) rotateY(-7deg) translateY(12px)}}}
+@media(max-width:800px){.welcome #top .gateBadge{font-size:9px;letter-spacing:1px}.introGate{display:none}.loginGrid{display:block;max-width:460px;margin:16px auto}.gateCard{padding:19px}.gateSchool h3{font-size:16px}.gateCode{grid-template-columns:1fr 40px 1.2fr}.gateCode output{font-size:19px;letter-spacing:3px}.gateCode input{padding:9px;font-size:16px}.dummy{padding:12px 8px}.gateCard h2{font-size:26px}}
+body.welcome #top{gap:18px;padding:10px 18px;max-width:100%;min-height:0}
+.gateCard form{display:block;margin:0}
+@media(max-width:420px){body.welcome #top{padding:10px;gap:6px}body.welcome #top .gateBadge{letter-spacing:.4px;font-size:8px}}

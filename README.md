@@ -1,38 +1,50 @@
-# Learnwise
-
-**A personalized semester planner and adaptive practice app for students.**
+# Learnwise · Campus Edition
 
 [Open Learnwise](https://learnwise-study-planner.vercel.app) · [Privacy](https://learnwise-study-planner.vercel.app/privacy.html) · [Student terms](https://learnwise-study-planner.vercel.app/terms.html)
 
-Learnwise brings a student's class timetable, Google Classroom materials, independent courses and revision history into one dashboard. This Introduction to AI project explores how a small model can adjust practice as a student answers questions.
+Learnwise helps students decide what to study between classes. I built it for my Introduction to AI project to connect Google Classroom assignments and Drive PDFs with a weekly planner and adaptive practice.
 
-## Screenshots
+**A 50-minute study session**  
+Select a gap in your timetable, open the relevant unit PDF and start a short quiz. Check each answer against the source passage. Learnwise uses your previous attempts to adjust the hints and keeps missed concepts in a review list.
 
-These screenshots show the live interface with fictional courses and tasks. Google services were simulated for the screenshots. New accounts start with an empty workspace.
+## Dashboard
 
-### Dashboard
+![Learnwise dashboard showing a study task, attendance, an upcoming exam and the weekly planner](docs/screenshots/dashboard.webp)
 
-Check in for the next study session, open course files or add a task to a free period. Use **Play tour** to explore the dashboard and practice tools. The tour adapts to the material available in your account.
+All screenshots use a fictional account with simulated Google services. New students choose their own subjects. Sample grades and attendance are illustrative.
 
-![Learnwise dashboard with a microprocessors task, Monday's free period and selected courses](docs/screenshots/dashboard.webp)
+## Campus tools
 
-### Weekly planner
+| Feature | What the student can do |
+| --- | --- |
+| My campus | Check the next class, record exam dates and holidays, and save faculty contacts and room availability. |
+| Semester | Record attendance and simulate how attending or missing classes affects a personal target. |
+| Grades & targets | Track internal assessments separately from credit-weighted semester and cumulative GPA estimates. |
+| Exam centre | Import selected PDFs, choose units, run a timed quiz or print a practice paper. |
+| Ask Learnwise | Find a passage, check assignments, or review suggested study sessions before booking one. |
+| Career and study groups | Track applications and milestones, plan meetings and share a copy of one project item. |
+| Recharge | Start a focus timer or take a short break with a pattern game, reaction test or number puzzle. |
 
-Choose a day to see classes and free periods. Set study hours, upload a timetable or schedule a task around a class.
+### Grades and attendance
 
-![Weekly planner showing the selected day and schedule](docs/screenshots/planner.webp)
+![Semester grade points, credits and internal assessments](docs/screenshots/grades.webp)
 
-### Practice library
+![Attendance totals and progress toward the student’s target](docs/screenshots/semester.webp)
 
-Choose a subject or an independent skill. Use unit notes to create flashcards, quizzes and 50- or 100-mark papers.
+### Exam centre
 
-![Practice library with subjects, Verilog and available practice modes](docs/screenshots/practice.webp)
+![Selecting sample course PDFs, units, a quiz duration and a paper size](docs/screenshots/exam.webp)
 
-### Flashcards
+### Study assistant
 
-Think of the missing term, then flip the card to check your answer against the source. You can flag a card to study again.
+![The assistant answering a question from the student's sample attendance records](docs/screenshots/assistant.webp)
 
-![Microprocessors flashcard with a fill-in-the-blank question](docs/screenshots/quiz.webp)
+## Data sources and limits
+
+- **Campus records.** Learnwise is independent of SRM AP. The portal opens separately. Students enter records themselves. Eligible Google accounts can import attendance JSON in Semester. A verified university email and hosted domain do not establish active enrollment. Learnwise does not collect portal passwords, solve university CAPTCHAs or sync official grades.
+- **Attendance.** Calculations use raw counts and a personal target. Confirm eligibility and special allowances with the university. The importer accepts a JSON array such as `[{"subject_code":"ECE303","subject_name":"Microprocessors","present":18,"classes_conducted":22}]`.
+- **Study assistant.** Local keyword matching retrieves notes and planner entries. Optional explanations require an available on-device browser model. Verify generated material against the cited source.
+- **Sharing.** An invitation link contains one item. Anyone with the link can read it. Recipients save independent copies. Feedback reports are downloaded locally and sent manually. The owner review screen is a demo for voluntarily imported reports.
 
 ## Navigation and motion
 
@@ -50,7 +62,7 @@ Think of the missing term, then flip the card to check your answer against the s
 | Keep track of commitments | Check in, mark work complete or remove a task. Review previous weeks and plan a new week on Monday. |
 | Revise from familiar material | Turn readable unit PDFs or pasted notes into questions with source references. |
 | Focus on mistakes | Retry missed questions, use flashcards and adjust hints as practice history grows. |
-| Prepare for longer exams | Build 50-mark or 100-mark practice papers from the selected subject's material. |
+| Prepare for longer exams | Build 10-, 25-, 50- or 100-mark practice papers from the selected subject's material. |
 | Keep work separate | Save planner data in the signed-in user's Google Drive app data folder. |
 
 ## Try a study session
@@ -80,6 +92,8 @@ The model helped when topic and difficulty carried useful information. The simpl
 
 | Total | 2-mark questions | 5-mark questions | 10-mark questions | Minimum distinct passages |
 | --- | ---: | ---: | ---: | ---: |
+| 10 | 5 | 0 | 0 | 5 |
+| 25 | 0 | 5 | 0 | 5 |
 | 50 | 5 | 4 | 2 | 11 |
 | 100 | 10 | 6 | 5 | 21 |
 
@@ -134,10 +148,11 @@ For Vercel, set `GOOGLE_CLIENT_ID` in the project environment, authorize your HT
 | Files | Responsibility |
 | --- | --- |
 | `index.html`, `app.js`, `workspace.js`, `edition.js`, `motion.js`, `icons.js` and CSS | Interface, navigation and visual presentation |
+| `hub.js`, `university.js` | Semester tools, exams, study assistant, group invitations and breaks |
 | `planner.js`, `schedule.js`, `campus.js` | Timetable, available periods and tasks |
 | `google.js`, `config.js` | Google access and client configuration |
 | `course.js`, `study.js`, `engine.js`, `model.js` | Course material, practice and prediction |
-| `test.cjs`, `practice-test.cjs`, `isolation.cjs`, `experiment.cjs` | Regression tests and model evaluation |
+| `test.cjs`, `practice-test.cjs`, `isolation.cjs`, `hub-test.cjs`, `experiment.cjs` | Regression tests and model evaluation |
 | `build.cjs`, `vercel.json` | Static build and hosting settings |
 
 Lucide icon attribution is included in `LUCIDE-LICENSE`. The build includes the PDF.js license with its assets.

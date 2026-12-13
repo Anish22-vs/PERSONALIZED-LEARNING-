@@ -54,21 +54,41 @@ const titles=['Dashboard','Weekly planner','Practice','Quiz progress','Notebook'
 const navIcons=['LayoutDashboard','CalendarDays','ListChecks','ChartNoAxesCombined','NotebookPen','BrainCircuit','Settings','ListChecks','BookOpen','Layers','BookOpen','Cpu','Target']
 function fresh(name){return {name,goal:10,events:[],notes:[],saved:[],plan:newPlan()}}
 function message(text){$('notice').textContent=text}
+let sampleCode=''
+function newChallenge(){
+ sampleCode=String(1000+crypto.getRandomValues(new Uint16Array(1))[0]%9000)
+ $('captchaDigits').textContent=sampleCode
+ $('captchaTry').value=''
+ $('captchaNote').textContent=''
+}
+function tryGate(e){
+ e.preventDefault()
+ if(!reviewMode)return
+ if($('captchaTry').value!==sampleCode){$('captchaNote').textContent='That code didn’t match. Try again or refresh the code.';$('captchaTry').select();return}
+ startReview()
+}
 function welcome(){
-
  document.body.className='welcome'
- $('top').innerHTML='<div class="brand">'+icon('Layers')+'Learnwise</div><span class="pill">Student workspace</span>'
- $('view').innerHTML=`<section class="hero splash"><div>
- <span class="eyebrow">Your personal study planner</span><h1>Learnwise<span>.</span></h1>
- <p>Plan your week around your classes. Make time for skills, revision and the work you want to finish.</p>
- <div class="access">
- ${googleClientId?`<button class="primary" id="googleLogin" onclick="authClient.requestAccessToken({prompt:'select_account'})" disabled>Continue with Google</button>
- <small>Sync your private planner with Drive and connect Classroom.</small>`:'Google sign-in is unavailable.'}
- ${link('Privacy and access','privacyInfo()')}
- </div>
- </div></section>
- <div class="starter">${[['CalendarDays','Find free time','Upload a timetable and choose a gap.'],['BookOpen','Plan your semester','Choose which subjects belong on your dashboard.'],['Target','Track outside courses','Record study time, lessons and milestones.']].map(([symbol,title,desc])=>'<section class="card">'+icon(symbol)+'<h3>'+title+'</h3><p>'+desc+'</p></section>').join('')}</div>`
- loadGoogle()
+ $('top').innerHTML='<div class="brand">'+icon('Layers')+'Learnwise</div><small class="gateBadge">'+(reviewMode?'Interactive preview':'Student workspace')+'</small>'
+ $('view').innerHTML=`<div class="loginGrid"><section class="introGate">
+ <div class="gateBadge">Campus edition</div><h1>Your semester,<br><em>in one place.</em></h1>
+ <p>Plan around classes, track attendance and practise with your course PDFs.</p>
+ ${bookArt()}</section>
+ <section class="gateCard"><h2>Welcome back</h2>
+ <p>Open your personal study dashboard.</p>
+ <button id="googleLogin" ${reviewMode?'onclick="startReview()"':'disabled onclick="authClient.requestAccessToken({prompt: &quot;select_account&quot;})"'}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12.3c0-.8-.1-1.6-.2-2.3H12v4h5.6a5.8 5.8 0 0 1-5.6 4A6 6 0 1 1 16 7.5l3-3A10.2 10.2 0 1 0 12 22.2c6 0 10-4.2 10-9.9Z"/></svg>Continue with Google</button>
+ ${reviewMode?'<small class="gateHint">Opens a sample dashboard without signing in.</small>':googleClientId?'':'<small>Google sign-in needs configuration.</small>'}
+ <div class="gateRule">or</div>
+ <div class="gateSchool">${icon('BookOpen')}<h3>SRM AP Student Portal</h3>${reviewMode?'<small>Demo</small>':''}</div>
+ ${reviewMode?`<form onsubmit="tryGate(event)" autocomplete="off"><p>Sample details only. Your real password stays on SRM’s website.</p>
+ <div class="gateFields"><div>Portal username<div class="dummy">student.demo</div></div><div>Password<div class="dummy">••••••••••</div></div></div>
+ <label for="captchaTry">CAPTCHA</label>
+ <div class="gateCode"><output id="captchaDigits" aria-live="polite"></output><button type="button" title="New code" aria-label="Refresh CAPTCHA" onclick="newChallenge()">${icon('RotateCcw')}</button><input id="captchaTry" placeholder="Enter code" inputmode="numeric" autocomplete="off" required pattern="[0-9]{4}" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div>
+ <div id="captchaNote" role="alert"></div><button class="gateGo">Preview portal access ${icon('ArrowRight')}</button></form>`:'<p>Use your university username, password and CAPTCHA on the SRM AP website. This opens separately from Learnwise.</p>'}
+ <a rel="noopener noreferrer" target="_blank" class="officialGate" href="${schoolPortal}">Open official SRM AP portal ↗</a>
+ </section></div>`
+ if(reviewMode)newChallenge()
+ else loadGoogle()
 }
 function enter(profile){
  if(!googleUser)return
@@ -88,15 +108,16 @@ function go(next,back=false){
  window.scrollTo(0,0)
 }
 function render(){
+ if(page!==15)stopBreak()
  prepareStudy()
  $('rail').innerHTML=topNav()
  workspaceHeader()
  message('')
- $('view').innerHTML=[dashboard,weekView,practice,progress,notebook,lab,settings,quiz,lesson,classroom,()=>listTargets(true),library,()=>listTargets(false)][page]()
+ $('view').innerHTML=[dashboard,weekView,practice,progress,notebook,lab,settings,quiz,lesson,classroom,()=>listTargets(true),library,()=>listTargets(false),unifiedTerm,studioPage,restHub,smartChat,campusWindow,gradeWindow,careerWindow,teamWindow,supportWindow,managerWindow][page]()
  syncStatus()
  if(page===4)loadUploads()
  animateWorkspace()
- paintScroll()
+ paintScroll();if(document.querySelector)mountLive()
 }
 function toggleRail(e){e.stopPropagation();$('rail').classList.toggle('open')}
 document.addEventListener('click',e=>{if(!$('rail').contains(e.target))$('rail').classList.remove('open')})

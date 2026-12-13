@@ -1,0 +1,31 @@
+.campusTools,.metricsUni{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.campusTools button{background:#151a1c;border-color:#303638;min-height:54px}
+.campusTools button svg,.assistantUni h2,.attRow .barUI b{color:var(--mint)}
+.metricsUni{grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0}
+.metricsUni>div{background:#101416;border-radius:13px;padding:17px;color:#b1c1be;font-size:13px}
+.metricsUni b{display:block;font-size:clamp(20px,2.3vw,33px);color:white;letter-spacing:-1px}
+.attRow{padding:13px 0;border-top:1px solid var(--edge)}
+.attRow .track{margin:10px 0 8px;height:6px}.attRow .track i{background:var(--mint)}
+#view .campusPanel,#view .calm{background:radial-gradient(ellipse at 95% 0%,#234a40,transparent 62%),#121a19}
+.portalLink{display:inline-flex;align-items:center;flex-wrap:wrap;text-decoration:none;padding:10px 13px;border:1px solid #435651;background:#101615;border-radius:12px;color:var(--mint);max-width:100%}
+.portalLink input{max-width:225px}
+#view .calm,#view .assistantUni{max-width:780px;width:100%;margin:0 auto}
+.garden{width:min(100%,360px);display:grid;grid-template-columns:1fr 1fr;margin:10px auto;gap:14px}
+.garden button{min-height:108px;background:#20362f;border-radius:28px;font-size:21px;opacity:1;color:#c5f9e7}
+.garden svg{width:31px;height:31px}
+.garden button:nth-child(2){background:#292f46}.garden button:nth-child(3){background:#493728}.garden button:nth-child(4){background:#352641}
+.garden button.lit,.garden button:active{background:var(--mint);color:#101615;transform:scale(1.04);box-shadow:0 0 30px #abf2cf40}
+.chatForm{display:flex;gap:9px}.chatForm input{min-width:0;flex:1}
+#chatLog{max-height:44vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msgQ,.msgA{padding:14px 18px;border-radius:18px;max-width:92%;white-space:pre-line}
+.msgQ{background:#205140;align-self:end}.msgA{background:#252729;align-self:start}
+#rail nav small{padding-top:12px}#rail nav button{padding-block:8px}
+#rail nav{gap:1px}
+#view .pair>section{min-width:0}
+@media(max-width:760px){.campusTools{grid-template-columns:1fr 1fr;gap:7px}.campusTools button{font-size:13px;padding:8px;min-height:44px}.metricsUni{gap:5px}.metricsUni>div{padding:10px 6px;font-size:11px}.metricsUni b{font-size:18px}.portalLink input{max-width:100%}.chatForm button{padding:8px}.attRow .barUI{flex-wrap:wrap}}
+@media(min-width:971px){#rail nav button{min-height:34px;padding-block:6px}#rail .brand{margin-bottom:6px}}
+#view .campusPanel code,.attRow strong,.msgA,.msgQ,.row:has(.pickPDF){overflow-wrap:anywhere}
+#view .campusPanel label:has(select){display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#view .campusPanel select{max-width:100%}
+#view label.row:has(.pickPDF){padding:8px 0;min-height:40px;cursor:pointer}
+#view .pickPDF,#view .unitPick{accent-color:var(--mint);width:17px;height:17px;flex:none}

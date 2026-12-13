@@ -2,7 +2,7 @@
 // go directly from this browser to Google, including the private planner file.
 const scopes=['openid','email','profile',...['classroom.courses.readonly','classroom.coursework.me.readonly',
  'classroom.courseworkmaterials.readonly','classroom.announcements.readonly','drive.appdata'].map(v=>'https://www.googleapis.com/auth/'+v)]
-let authorising=false,sessionChanged=false
+let srmEligible=false,authorising=false,sessionChanged=false
 let authClient,token='',driveId='',fileVersion='',googleUser='',available=[],dirty=false,writing=false,saveIssue='',syncAllowed=false
 function loadGoogle(){
  if(!googleClientId)return
@@ -20,10 +20,26 @@ function loadGoogle(){
  document.head.appendChild(script)
 }
 async function googleRequest(url,opts={}){
- const response=await fetch(url,{...opts,headers:{Authorization:'Bearer '+token,...opts.headers}})
+ const safeRead=!opts.method||opts.method==='GET'
+ const controller=typeof AbortController==="undefined"?{}:new AbortController()
+ const timer=safeRead&&controller.abort?setTimeout(()=>controller.abort(),18000):null
+ let response
+ try{
+  response=await fetch(url,{...opts,signal:controller.signal,headers:{Authorization:'Bearer '+token,...opts.headers}})
+ }catch(err){
+  if(err.name==='AbortError')throw Error('Google took too long. Check your connection and retry.')
+  throw err
+ }finally{if(timer)clearTimeout(timer)}
+ if(response.status===404){
+  const origin=url.startsWith(drive)?'Drive':'Classroom'
+  throw Object.assign(Error(origin+' could not locate this resource. Check your Google account and try again.'),{status:404})
+ }
  if(response.status===401)throw Error('Google session expired. Reconnect with the same Google account.')
  if(!response.ok)throw Error('Google returned '+response.status+'. Check the selected school account and granted permissions.')
  return response.json()
+}
+function schoolAccount(identity){
+ return identity.email_verified===true&&identity.hd==='srmap.edu.in'&&/^[^@\s]+@srmap\.edu\.in$/i.test(identity.email||'')
 }
 async function authorised(response){
  if(authorising)return
@@ -31,7 +47,7 @@ async function authorised(response){
  authorising=true
  try{
   const candidate=response.access_token
-  const res=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{cache:'no-store',headers:{Authorization:'Bearer '+candidate}})
+  const res=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{signal:globalThis.AbortSignal?.timeout?.(18000),cache:'no-store',headers:{Authorization:'Bearer '+candidate}})
   if(!res.ok)throw Error('Could not verify your Google account. Sign in again.')
   const identity=await res.json()
   if(!identity.sub||typeof identity.sub!=='string')throw Error('Google could not confirm your account.')
@@ -45,8 +61,15 @@ async function authorised(response){
   message('Opening your semester…')
   driveId='';fileVersion='';lastSnapshot='';available=[];pdfAccess=null
   token=candidate
-  const profile=await readDrive(identity)
+  let profile
+  try{profile=await readDrive(identity)}
+  catch(err){
+   if(err.status!==404)throw err
+   driveId='';fileVersion=''
+   profile=await readDrive(identity,true)
+  }
   if(!profile||!profile.plan||!Array.isArray(profile.plan.slots))throw Error('Unable to open planner. Your saved data was left unchanged.')
+  srmEligible=schoolAccount(identity)
   googleUser=identity.sub
   syncAllowed=true
   enter(profile)
@@ -58,9 +81,9 @@ async function authorised(response){
 }
 const drive='https://www.googleapis.com/drive/v3/files'
 let lastSnapshot=''
-async function readDrive(identity){
+async function readDrive(identity,rechecking=false){
  const params=new URLSearchParams({spaces:'appDataFolder',q:"name='learnwise.json' and trashed=false",fields:'files(id,version)',orderBy:'modifiedTime desc'})
- const list=await googleRequest(drive+'?'+params)
+ const list=await googleRequest(drive+'?'+params,{cache:'no-store'})
  const file=list.files[0]
  if(file){
    driveId=file.id
@@ -69,6 +92,7 @@ async function readDrive(identity){
    lastSnapshot=JSON.stringify(profile)
    return profile
  }
+ if(rechecking)throw Error('Your existing Drive planner could not be found. Reconnect with the original account. No new planner was created.')
  return fresh(identity.given_name||identity.name||'Student')
 }
 async function writeDrive(snapshot){
@@ -136,7 +160,7 @@ async function fetchCourses(){
  try{
   const classes=await pages('','courses',{studentId:'me',courseStates:'ACTIVE'})
   available=classes.map(c=>({id:String(c.id),name:c.name,section:c.section||'',link:c.alternateLink||''}))
-  if(!user.plan.courses.length){go(9);return}
+  if(!user.plan.courses.length){if(available.length&&page===0&&!trail.length&&!$('modal').open)go(9);else if(page===9)render();return}
   await refreshMaterials()
  }catch(e){message('Classroom: '+e.message)}
 }
@@ -159,7 +183,10 @@ function extractResources(work,materials,posts,submissions){
 async function refreshMaterials(){
  const failed=[]
  const before=JSON.stringify(user.plan.courses)
- for(const c of user.plan.courses){
+ const queue=[...user.plan.courses]
+ async function worker(){
+ while(queue.length){
+ const c=queue.shift()
    try{
      const root='/'+encodeURIComponent(c.id)
      const results=await Promise.allSettled([pages(root+'/courseWork','courseWork'),pages(root+'/courseWorkMaterials','courseWorkMaterial'),
@@ -172,8 +199,10 @@ async function refreshMaterials(){
      }
    }catch{failed.push(c.name)}
  }
+ }
+ await Promise.all([worker(),worker()])
  if(before!==JSON.stringify(user.plan.courses))save()
- if([0,9,10].includes(page)&&!$('modal').open)render()
+ if(before!==JSON.stringify(user.plan.courses)&&[0,9,10].includes(page)&&!$('modal').open)render()
  if(failed.length)message('Some Classroom materials could not refresh for '+failed.join(', ')+'. Check access and reconnect.')
 }
 

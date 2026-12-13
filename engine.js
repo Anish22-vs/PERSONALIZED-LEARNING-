@@ -73,7 +73,7 @@ function unitBank(units){
  }).filter(f=>f.prompt!==f.text)
 }
 function paperFrom(bank,total=50){
- const [short,medium,count]=total===100?[10,16,21]:[5,9,11]
+ const [short,medium,count]=total===10?[5,5,5]:total===25?[0,5,5]:total===100?[10,16,21]:[5,9,11]
  const groups=new Map()
  const seen=new Set()
  for(const fact of bank){
