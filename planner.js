@@ -160,7 +160,7 @@ function resources(t){
  <details open><summary>${icon('BookOpen')} Materials <b>${files.length}</b></summary>
  <div class="docList">${files.map(f=>'<div>'+anchor(f.link,f.name)+'</div>').join('')||'<small>No materials posted.</small>'}</div></details>
  <details open><summary>${icon('ListChecks')} Assignments <b>${work.length}</b></summary>
- <div class="docList">${work.map(w=>'<div>'+anchor(w.link,w.name)+'<small>'+(w.due?'Due '+escapeHtml(w.due):'No deadline')+'</small></div>').join('')||'<small>No open assignments.</small>'}</div></details>
+ <div class="docList">${work.map((w,k)=>'<div>'+anchor(w.link,w.name)+'<small>'+(w.due?'Due '+escapeHtml(w.due):'No deadline')+'</small>'+button('Schedule assignment','planAssignment('+targets().findIndex(x=>x.id===t.id)+','+k+')')+'</div>').join('')||'<small>No open assignments.</small>'}</div></details>
  ${t.synced?'':'<small>Some resources may still need to sync.</small>'}</div>`
 }
 function finishUnit(i){

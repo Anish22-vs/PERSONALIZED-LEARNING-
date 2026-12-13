@@ -87,39 +87,27 @@ function go(next,back=false){
  if(next!==7)session=null
  $('rail').classList.remove('open')
  render()
- if(typeof window.matchMedia==='function'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  $('view').animate([{opacity:.3,transform:'perspective(1300px) translateZ(-45px) rotateX(-1.5deg)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.18,.72,.19,1)'})
- }
  window.scrollTo(0,0)
 }
 function render(){
  prepareStudy()
  $('rail').innerHTML=topNav()
- $('top').innerHTML=(trail.length?button(icon('ChevronLeft')+'Back','backPage()','outline backBtn'):'')+
- '<div class="grow"><h1>'+titles[page]+'</h1><small>'+escapeHtml(user.name)+' · <span id="status"></span></small></div><span class="date">'+icon('CalendarDays')+prettyDate(todayKey())+'</span>'
+ workspaceHeader()
  message('')
  $('view').innerHTML=[dashboard,weekView,practice,progress,notebook,lab,settings,quiz,lesson,classroom,()=>listTargets(true),library,()=>listTargets(false)][page]()
  syncStatus()
  if(page===4)loadUploads()
+ animateWorkspace()
  paintScroll()
 }
 function toggleRail(e){e.stopPropagation();$('rail').classList.toggle('open')}
 document.addEventListener('click',e=>{if(!$('rail').contains(e.target))$('rail').classList.remove('open')})
-function dashboard(){
- return `${quickLinks()}${weekPanel()}${plannedWork(user.plan)}
- <div class="pair">${[true,false].map(subject=>{
-   const list=targets().filter(t=>(t.kind==='Subject')===subject)
-   return '<section class="card stack"><div class="spread"><h2>'+(subject?'My subjects':'Skills & courses')+'</h2>'+link('Manage','go('+(subject?10:12)+')')+'</div>'+
-    (list.map(dashboardItem).join('')||'<p>'+(subject?'Choose your own subjects to start this semester.':'Set an independent learning goal and track it here.')+'</p>')+
-    '<div class="tools">'+(subject?button('Google Classroom','go(9)')+button('Add subject',"targetForm(-1,'Subject')"):button('Add skill or course','targetForm()'))+'</div></section>'
- }).join('')}</div>`
-}
 function settings(){
  return `<div class="pair"><form class="card stack" onsubmit="updateSettings(event)"><h2>Preferences</h2>
  <label>Display name<input id="displayName" required maxlength="40" value="${escapeHtml(user.name)}"></label>
  <label>Daily practice goal<input id="goal" required type="number" min="1" max="150" value="${user.goal}"></label>
  <button class="primary">Save</button></form>
- <section class="card stack"><h2>Study records</h2><p>${syncAllowed?'Your private plan is stored in Google Drive. Reconnect when access expires.':'Session only. Export before refreshing or closing this page.'}</p>
+ <section class="card stack"><h2>Study records</h2>${button('Privacy and access','privacyInfo()')}${button('Exit account','exitAccount()')}<p>${syncAllowed?'Your private plan is stored in Google Drive. Reconnect when access expires.':'Session only. Export before refreshing or closing this page.'}</p>
  ${syncAllowed?button('Reconnect Google','authClient.requestAccessToken()'):''}
  ${button('Export my data','exportData()')}
  <label>Recover missing sessions from an export<input type="file" accept=".json" onchange="recoverSlots(this)"></label>
@@ -139,7 +127,6 @@ function exportData(){
  a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-welcome()
 async function restore(input){
  const file=input.files[0]
  if(!file)return

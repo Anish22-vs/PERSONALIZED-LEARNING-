@@ -1,0 +1,148 @@
+:root{--mint:#adf1d5;--edge:#2a2f31;--panel:#141719;--muted:#a5afb0}
+body{background:#0b0d0e;font:15px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+body:not(.welcome) #rail{position:fixed;display:flex;flex-direction:column;inset:0 auto 0 0;background:#101314;width:224px;margin:0;border:0;border-right:1px solid #242829;border-radius:0;box-shadow:none;padding:30px 16px 20px;max-width:none}
+#rail nav{display:grid;width:100%;gap:3px}
+.brand,.rowUI,.userInfo,.barUI,.footUI,.stampUI,.subjectUI,.eventUI,#top{display:flex;align-items:center;gap:10px}
+.brand{font-size:23px;font-weight:700;letter-spacing:-1.2px;padding:0 12px 12px}
+.brand svg{color:var(--mint);width:29px;height:29px;stroke-width:2.5}
+#rail nav small,.stampUI{font:600 10px/1.6 ui-monospace,monospace;letter-spacing:1.6px;text-transform:uppercase}
+#rail nav small{padding:24px 14px 7px;color:#90999b}
+button,button.outline,#rail button,.card,dialog,.periodTile,.gapChip{border-radius:11px}
+button,#rail button,button.outline{font-size:14px;min-height:39px;line-height:1.35;font-weight:550;padding:10px 14px;gap:8px;transition:transform .18s,background .18s,border-color .18s}
+button svg,.link svg{width:17px;height:17px}
+button.quiet,#rail button{background:none;border:1px solid transparent;color:#c1c9ca}
+#rail button{width:100%;justify-content:flex-start;padding:12px 14px;gap:13px}
+#rail button.selected{background:#20362e;color:var(--mint)}
+#rail button:hover,button.quiet:hover{background:#202628;color:white}
+.userInfo{margin-top:auto;padding:22px 10px 0;border-top:1px solid var(--edge);font-weight:600}
+.userInfo small,.eventUI small,.subjectUI small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.userInfo b,.badgeUI{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#254238;color:var(--mint);font-size:13px}
+body main{margin:0 0 0 224px;max-width:none;padding:0 clamp(24px,3.4vw,65px) 46px}
+#view,#top{max-width:1330px;margin:0 auto}
+#top{justify-content:space-between;padding:26px 0;flex-wrap:wrap}
+#top h1{font-size:29px;letter-spacing:-1.15px;margin:0}
+#top h1:after{display:none}
+#top .finder{color:#b2bbbd;background:#141719;border-color:var(--edge);padding:9px 12px}
+kbd{font:11px monospace;border:1px solid #383d3e;background:#1c2022;padding:2px 5px;margin-left:30px;border-radius:5px}
+button.mainUI,button.primary,.daysUI .activeUI{background:var(--mint);color:#0e211b;border-color:transparent;font-weight:650}
+button.mainUI:hover,button.primary:hover,.daysUI .activeUI:hover{background:#cdfae7;color:#102b1d}
+button:hover{transform:translateY(-2px)}
+button:active{transform:translateY(1px) scale(.98)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.focusUI,.paneUI,.card{border:1px solid var(--edge);border-radius:21px;background:var(--panel);box-shadow:0 9px 22px #0002}
+.focusUI{position:relative;overflow:hidden;background:radial-gradient(ellipse 42% 136% at 79% 50%,#24584c 0,#17332e 54%,transparent 100%),linear-gradient(110deg,#172924,#12201f);border-color:#304b42;isolation:isolate}
+.copyUI{padding:33px 3.6%;position:relative;z-index:1;width:68%;overflow-wrap:anywhere}
+.stampUI{color:var(--mint);font-size:11px}
+.stampUI i{width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.focusUI h2{font-size:clamp(30px,3vw,51px);letter-spacing:-.052em;line-height:1.11;margin:15px 0 10px}
+.focusUI p{color:#b9ceca;margin:0 0 25px;font-size:15px}
+.focusUI .rowUI{flex-wrap:wrap}
+.ghostUI{background:#ffffff06;border-color:#ffffff35}
+svg.bookArt{width:38%;height:100%;position:absolute;right:1%;top:0;overflow:visible;filter:drop-shadow(0 18px 12px #06171088);transition:transform .7s cubic-bezier(.2,.75,.3,1)}
+.floatUI{animation:drift 5s ease-in-out infinite;transform-origin:center}
+@keyframes drift{50%{transform:translateY(-5px) rotate(-1deg)}}
+.focusUI:hover .bookArt{transform:perspective(800px) rotateY(-9deg) rotateX(6deg) scale(1.04)}
+.deskGrid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:22px;margin:22px 0;align-items:start}
+.paneUI{padding:23px 24px;min-width:0}
+.barUI,.footUI{justify-content:space-between}
+.paneUI h2{font-size:21px;letter-spacing:-.75px;margin:0}
+.paneUI .link,.footUI button{color:var(--mint);font-size:13px;padding:5px 0;min-height:32px;background:none;border:none}
+.daysUI,.switchUI{display:flex;gap:6px;margin:17px 0}
+.daysUI button{flex:1;min-width:0;flex-direction:column;gap:4px;padding:10px 0;font-size:12px;border-radius:12px}
+.daysUI .quiet{background:#1e2224}
+.daysUI b{font-size:17px}
+.subUI{color:#b7c0c0;font-size:13px}
+.subjectUI,.eventUI{border-bottom:1px solid var(--edge);padding:15px 0;gap:13px}
+.subjectUI>div:nth-child(2),.eventName{flex:1;min-width:0;overflow-wrap:anywhere}
+.eventName,.subjectUI strong{font-size:14px}
+.eventName small,.subjectUI small{margin-top:4px}
+.hourUI{font-size:13px;font-variant-numeric:tabular-nums;min-width:72px;border-right:2px solid #54605f;padding-right:9px;line-height:1.8}
+.bookedUI .hourUI{border-color:var(--mint)}
+.bookedUI strong{color:var(--mint)}
+.opsUI{position:relative;padding-top:20px}
+.opsUI .removeTask{position:absolute;right:0;top:0;min-height:18px;padding:0;border:none;background:none;color:#aab5b5;font-size:11px}
+.opsUI .taskButtons{margin:2px 0 0;gap:6px;justify-content:flex-end}
+.opsUI button,.filesUI,.addUI{padding:7px 11px;font-size:12px;min-height:33px;border-color:#363e40;background:#202527}
+.paneUI summary{padding-top:15px;color:#b6c2bf;font-size:13px;cursor:pointer}
+.switchUI{background:#0d1011;border:1px solid #25292b;border-radius:11px;padding:4px;margin-bottom:4px}
+.switchUI button{flex:1;padding:8px 1px;font-size:13px;min-height:34px}
+.switchUI .onUI{background:#282f31;border-radius:8px;border-color:#343b3d}
+.badgeUI{border-radius:12px}
+.badgeUI svg{height:20px;width:20px}
+.tone1{background:#243341;color:#9ccff6}.tone2{background:#393144;color:#d1bbfb}.tone3{background:#413526;color:#efc897}
+.footUI{padding-top:14px}
+#foundUI button{width:100%;justify-content:space-between;text-align:left}
+#queryUI{width:100%;margin:16px 0}
+#view .card{padding:23px}
+#view .deskGrid+.agenda{margin-top:0}
+@media(max-width:1210px){.deskGrid{grid-template-columns:1fr}.paneUI{padding:19px}.copyUI{width:65%}}
+@media(max-width:970px){body:not(.welcome) #rail{position:sticky;top:0;width:100%;padding:7px 12px;overflow:auto;border-bottom:1px solid var(--edge);border-right:none;border-radius:0}#rail nav{display:flex;width:max-content}#rail nav small,.userInfo,.brand{display:none}#rail button{padding:9px 11px;width:auto;gap:6px}body main{margin:0;padding:0 17px 32px}}
+@media(max-width:650px){#top{padding:18px 0;gap:10px}#top h1{font-size:22px}.finder span,kbd{display:none}.rowUI{gap:6px}#top button,.focusUI button{font-size:12px;padding:9px}#top .finder{padding:9px}.copyUI{width:100%;padding:22px 17px}.stampUI{font-size:9px;letter-spacing:.8px}.focusUI h2{font-size:27px;max-width:70%}.focusUI p{font-size:13px;max-width:90%;margin-bottom:17px}svg.bookArt{top:14%;height:38%;right:-4%;width:38%}.deskGrid{gap:15px;margin:15px 0}.paneUI,#view .card{padding:15px}.daysUI{gap:3px}.daysUI button{font-size:10px;padding:8px 0}.daysUI b{font-size:15px}.eventUI{gap:8px;flex-wrap:wrap}.opsUI{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0}.opsUI .removeTask{position:static}.hourUI{min-width:62px;font-size:12px}.subjectUI{gap:9px}.addUI{padding:7px}.eventName{font-size:13px}.barUI{flex-wrap:wrap}.paneUI h2{font-size:18px}.subUI{font-size:12px}.paneUI .link{font-size:12px}body main{padding-inline:12px}.focusUI .rowUI{gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#scrollMeter{display:none}}
+.opsUI .taskButtons button.link{color:var(--mint);font-size:13px}
+#foundUI{max-height:54vh;overflow:auto}
+@media(max-width:970px){#rail nav .selected{border-color:#417962}}
+@media(max-width:480px){.focusUI h2{font-size:25px}.focusUI .stampUI{letter-spacing:.4px}.eventUI .addUI{font-size:12px}.rowUI button{white-space:nowrap}.opsUI .removeTask{min-height:36px}.userInfo{display:none}#rail nav{padding-right:14px}#top h1{max-width:calc(100vw - 150px)}}
+html,body{overflow-x:clip}
+#top .motionToggle{width:40px;height:40px;padding:0;background:#171b1c}
+#top .motionToggle[aria-pressed=true]{color:var(--mint);border-color:#3a6152}
+.tourGo{position:absolute;z-index:2;right:17px;bottom:13px;padding:6px 11px;font-size:12px;border-radius:25px;min-height:30px;color:#eafff8;background:#10221cc9;border:1px solid #ffffff36;backdrop-filter:blur(12px)}
+.tourGo svg{width:13px;height:13px}
+.focusUI{perspective:1000px}
+.focusUI .bookArt{transition:transform .4s ease-out;cursor:pointer}
+.focusUI .copyUI{pointer-events:none}
+.copyUI button,.copyUI h2,.copyUI p{pointer-events:auto}
+body:not(.stillUI) .orbitUI ellipse{animation:orbitUI 10s linear infinite}
+body:not(.stillUI) .orbitUI ellipse+ellipse{animation-direction:reverse;animation-duration:8s}
+@keyframes orbitUI{to{stroke-dashoffset:-920}}
+@keyframes glintUI{50%{opacity:.35;transform:scale(.955)}}
+.starsUI{transform-origin:center;animation:glintUI 3.8s ease-in-out infinite}
+.subjectUI,.badgeUI,.studyChoice{transition:transform .24s ease-out,background .25s}
+.subjectUI:hover{background:#ffffff05}
+.badgeUI{box-shadow:inset 0 1px 1px #ffffff26,0 3px 6px #0003}
+.badgeUI svg{filter:drop-shadow(0 3px 2px #0005)}
+body:not(.stillUI) .brand svg{animation:unfoldMark 8s infinite}
+.daysUI button:not(.activeUI):hover{transform:perspective(380px) translateZ(8px) rotateX(-13deg);border-color:#516b61}
+#view .deck{overflow:hidden}
+.stage{perspective:1300px}
+button.flipCard{transition:transform .7s cubic-bezier(.22,.73,.2,1)}
+button.flipCard.turned,button.flipCard.turned:hover{transform:rotateY(180deg)}
+button.flipCard .face{box-shadow:0 20px 34px -20px #000a,inset 0 1px #ffffff12}
+.face.front{background:radial-gradient(ellipse at 70% 10%,#214e42,#101f1d 80%);border-color:#3d5c52}
+.face.reverse{background:linear-gradient(125deg,#c1f6df,#f1fff9);color:#12201b}
+#tourBar,.winUI{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:99;display:flex;align-items:center;justify-content:center;gap:17px;padding:11px 15px;border-radius:19px;background:#172120f5;box-shadow:0 12px 38px #0009;border:1px solid #466057;backdrop-filter:blur(15px);color:white}
+.winUI{pointer-events:none;white-space:nowrap}
+.winUI svg{color:var(--mint)}
+.winUI i{position:absolute;top:12px;width:6px;height:11px;background:var(--mint);border-radius:2px}
+.winUI i:nth-child(3n){background:#ffe4af}
+.winUI i:nth-child(3n+1){background:#a4ccff}
+#tourBar{overflow:hidden;max-width:calc(100% - 22px);width:max-content;padding-bottom:14px}
+#tourBar i{position:absolute;bottom:0;left:0;height:3px;background:var(--mint)}
+.tourLabel,.tourButtons{display:flex;gap:8px;align-items:center}
+.tourLabel{font-size:14px;font-weight:600}
+.tourLabel small{color:var(--mint);font:12px monospace}
+.tourButtons button{padding:9px 10px;min-width:36px;background:#ffffff0c}
+.tourButtons button:focus-visible{outline-offset:1px}
+body.stillUI *,body.stillUI *:before,body.stillUI *:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+body.stillUI button:not(.flipCard):is(:active,:hover),body.stillUI .focusUI:hover .bookArt,body.stillUI .studyChoice:hover,body.stillUI .periodTile:hover{transform:none!important}
+@media(max-width:760px){#tourBar{flex-direction:column;gap:7px;bottom:12px}.tourLabel{font-size:13px}.tourGo{top:8px;bottom:auto;right:9px;font-size:11px;padding:5px 8px}.focusUI .stampUI{padding-right:68px}.focusUI .bookArt{top:21%}#top .motionToggle{width:35px}.focusUI .copyUI{padding-top:17px}}
+@media(max-width:650px){#top .finder{width:35px}#top .rowUI:last-child{gap:5px}#top h1{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.focusUI:hover .bookArt,button:not(.flipCard):hover,.studyChoice:hover{transform:none!important}}
+@media print{.tourGo,#tourBar,.winUI{display:none}}
+@media(max-width:720px){body main{overflow-x:clip}#view .card{max-width:100%}#view .stage{min-width:0}.tourGo{min-height:30px}.motionToggle{min-width:35px}.bookArt{pointer-events:none}}
+@media(max-width:390px){.stampUI{max-width:100%}.focusUI .copyUI .stampUI{font-size:8px;letter-spacing:.1px}.focusUI .copyUI{padding-left:13px}}
+
+.userInfo{min-width:0;overflow-wrap:anywhere}
+.userInfo b{flex-shrink:0}
+#rail nav{flex-shrink:0}
+#top #status{display:block;font:12px/1.6 system-ui;color:var(--muted);letter-spacing:0}
+body.welcome main{margin:0 auto;max-width:1240px;padding-top:28px}
+.welcome #top{padding:12px 20px}
+.welcome #top .brand{padding:0}
+.welcome .brand svg,.welcome .splash h1 span{color:var(--mint)}
+.welcome #googleLogin{background:var(--mint);color:#112219}
+@media(max-width:970px){#rail nav{width:max-content}.userInfo{display:none}}
+.onboarding{margin-top:18px}
+.userInfo>div{min-width:0}
+#rail .userInfo b{min-width:39px}
+@media(min-width:971px){body:not(.welcome) #rail{overflow-y:auto}}

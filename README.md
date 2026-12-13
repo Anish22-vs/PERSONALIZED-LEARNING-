@@ -8,25 +8,38 @@ Learnwise brings a student's class timetable, Google Classroom materials, indepe
 
 ## Screenshots
 
-These screens use a demo profile with fictional classes, tasks and course notes.
+These screenshots show the live interface with fictional courses and tasks. Google services were simulated for the screenshots. New accounts start with an empty workspace.
 
-### Plan the week
+### Dashboard
 
-A student has booked the 9:00–9:50 slot to build a counter. The remaining periods show which class comes next.
+Check in for the next study session, open course files or add a task to a free period. Use **Play tour** to explore the dashboard and practice tools. The tour adapts to the material available in your account.
 
-![Weekly dashboard with a checked-in Verilog task and two free periods](docs/screenshots/dashboard.webp)
+![Learnwise dashboard with a microprocessors task, Monday's free period and selected courses](docs/screenshots/dashboard.webp)
 
-### Choose a practice activity
+### Weekly planner
 
-The library keeps semester subjects and independent skills together. Digital Logic has two units ready for quizzes, flashcards or practice papers.
+Choose a day to see classes and free periods. Set study hours, upload a timetable or schedule a task around a class.
 
-![Practice library with three subjects, Verilog HDL and two paper formats](docs/screenshots/practice.webp)
+![Weekly planner showing the selected day and schedule](docs/screenshots/planner.webp)
 
-### Test recall
+### Practice library
 
-The first question turns a passage about flip-flops into a multiple-choice exercise.
+Choose a subject or an independent skill. Use unit notes to create flashcards, quizzes and 50- or 100-mark papers.
 
-![Digital Logic practice session showing question one of five](docs/screenshots/quiz.webp)
+![Practice library with subjects, Verilog and available practice modes](docs/screenshots/practice.webp)
+
+### Flashcards
+
+Think of the missing term, then flip the card to check your answer against the source. You can flag a card to study again.
+
+![Microprocessors flashcard with a fill-in-the-blank question](docs/screenshots/quiz.webp)
+
+## Navigation and motion
+
+- Use **Ctrl + K** or **⌘ + K** to search subjects, study units, tasks and pages.
+- Open **Files** beside a course to review materials and schedule an assignment.
+- The wave button turns motion on or off. Learnwise respects your device’s reduced-motion setting on startup.
+- In the tour, use the arrows to switch scenes or **Esc** to return to the dashboard. The tour skips flashcards when there are no usable notes.
 
 ## Advantages for students
 
@@ -120,7 +133,7 @@ For Vercel, set `GOOGLE_CLIENT_ID` in the project environment, authorize your HT
 
 | Files | Responsibility |
 | --- | --- |
-| `index.html`, `app.js`, `workspace.js`, `edition.js`, `icons.js` and CSS | Interface, navigation and visual presentation |
+| `index.html`, `app.js`, `workspace.js`, `edition.js`, `motion.js`, `icons.js` and CSS | Interface, navigation and visual presentation |
 | `planner.js`, `schedule.js`, `campus.js` | Timetable, available periods and tasks |
 | `google.js`, `config.js` | Google access and client configuration |
 | `course.js`, `study.js`, `engine.js`, `model.js` | Course material, practice and prediction |
