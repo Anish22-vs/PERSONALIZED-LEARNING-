@@ -1,8 +1,8 @@
-titles.push('Semester','Exam centre','Recharge','Study assistant')
+titles.push('Academic Tracker','Exam centre','Recharge','Study assistant')
 const campusTools=[[13,'CalendarDays','Semester'],[14,'ListChecks','Exam centre'],[15,'Timer','Recharge'],[16,'Sparkles','Ask Learnwise']]
 function visibleMenu(){return [...menuUI.slice(0,4),...campusTools,...menuUI.slice(4)]}
 function uniLinks(){return '<section class="campusTools">'+campusTools.map(([i,g,n])=>button(icon(g)+n,'go('+i+')')).join('')+'</section>'}
-const schoolPortal='https://student.srmap.edu.in/'
+const schoolPortal='https://student.srmap.edu.in/srmapstudentcorner/StudentLoginPage'
 let selectedTerm=0
 function termList(){return user.terms??=[]}
 function term(){return termList()[selectedTerm]||termList()[0]}
@@ -19,23 +19,18 @@ function schoolRows(rows){
 }
 function semesterPage(){
  const t=term()
- const portal=srmEligible?`<section class="card stack campusPanel"><div class="barUI"><h2>SRM AP student portal</h2><span class="pill">${reviewMode?'Demo account':'University email'}</span></div>
- <p>Open your official portal separately. Import an attendance copy or enter your counts here. No portal password is collected.</p>
- <div class="tools"><a class="portalLink" target="_blank" rel="noopener noreferrer" href="${schoolPortal}">Open portal ↗</a>${t?'<label class="portalLink">Import attendance<input type="file" accept=".json" onchange="importSchool(this)"></label>':''}</div>
- <details><summary>Attendance file format</summary><p>Use a JSON array. Only these fields are imported. Totals here use raw counts and exclude special adjustments.</p><code>[{"subject_code":"ECE303","subject_name":"Microprocessors","present":18,"classes_conducted":22}]</code></details></section>`:''
  const subjectList=targets().filter(x=>x.kind==='Subject')
  const records=t?.rows||[]
  const total=records.reduce((n,r)=>n+r.held,0),present=records.reduce((n,r)=>n+r.attended,0)
  return `<div class="stack"><div class="barUI"><div class="tools">${termList().map((x,i)=>button(escUI(x.name),'selectedTerm='+i+';render()',x===t?'primary':'outline')).join('')}</div>${button('+ New semester','editTerm(true)')}</div>
  ${t?`<section class="card stack"><div class="barUI"><div><div class="eyebrow">${escUI(t.start)} — ${escUI(t.end)}</div><h2>${escUI(t.name)}</h2></div>${link('Edit semester','editTerm(false)')}</div>
- <div class="metricsUni"><div><b>${total?(100*present/total).toFixed(1)+'%':'—'}</b>Overall attendance</div><div><b>${present} / ${total}</b>Classes attended</div><div><b>${t.goal}%</b>Personal target</div></div>
+ ${total?`<div class="metricsUni"><div><b>${total?(100*present/total).toFixed(1)+'%':'—'}</b>Overall attendance</div><div><b>${present} / ${total}</b>Classes attended</div><div><b>${t.goal}%</b>Personal target</div></div>`:''}
  <div class="barUI"><h2>Attendance by subject</h2>${button('+ Record','recordUI(-1)')}</div>
  ${records.map((r,i)=>{
  let score=r.held?r.attended*100/r.held:0,need=Math.max(0,Math.ceil((t.goal*r.held-100*r.attended)/(100-t.goal)))
  return `<div class="attRow"><div class="barUI"><strong>${escUI(r.name)}</strong>${link('Edit','recordUI('+i+')')}</div><small>${escUI(r.code)} · ${r.attended} of ${r.held} attended · ${r.held-r.attended} missed</small>${track(score/100)}<div class="barUI"><b>${r.held?score.toFixed(1)+'%':'No classes'}</b><small>${!r.held?'':need?'Attend the next '+need+' to reach '+t.goal+'%':'Target met'}</small></div></div>`
  }).join('')||'<p>Add attendance counts for this semester.</p>'}
  <small>Personal estimates only. Confirm attendance eligibility with your university.</small></section>`:'<section class="card"><h2>Set your semester dates</h2><p>Create your first semester to track attendance.</p></section>'}
- ${portal}
  <section class="card stack"><h2>Current coursework</h2><small>From your selected subjects across Learnwise</small>${subjectList.flatMap(t=>(t.work||[]).map((w,k)=>'<div class="barUI"><div>'+escUI(w.name)+'<br><small>'+escUI(t.name)+' · '+escUI(w.due||'No date')+'</small></div>'+button('Schedule','planAssignment('+targets().indexOf(t)+','+k+')')+'</div>')).join('')||'<p>No assignments loaded.</p>'}</section></div>`
 }
 function editTerm(add){

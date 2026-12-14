@@ -17,3 +17,4 @@ fs.copyFileSync(path.join(lib,'LICENSE'),'public/PDFJS-LICENSE')
 for(const dir of ['cmaps','standard_fonts','wasm']){
  fs.cpSync(path.join(lib,dir),'public/'+dir,{recursive:true})
 }
+require('./copy-ocr.cjs')

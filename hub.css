@@ -55,3 +55,38 @@ body.welcome{background:radial-gradient(ellipse at 23% 56%,#122a25 0%,#0c1313 32
 body.welcome #top{gap:18px;padding:10px 18px;max-width:100%;min-height:0}
 .gateCard form{display:block;margin:0}
 @media(max-width:420px){body.welcome #top{padding:10px;gap:6px}body.welcome #top .gateBadge{letter-spacing:.4px;font-size:8px}}
+
+.gateCard #googleLogin{background:#adf2d9;color:#10251e;border:0;min-height:52px}
+.gateCard #srmEntry{background:transparent;color:#fff;border:1px solid #48504e;min-height:50px}
+.gateCard button:disabled{opacity:.6;cursor:wait}
+.campusSub{text-align:center;font-size:13px;color:#adc8bf;margin:9px auto}
+.entryNote{margin-top:23px;border-top:1px solid #ffffff26;padding-top:20px}
+.entryNote strong{font-size:14px;color:#adf2d9}.entryNote p{margin:6px 0 8px}.entryNote small{display:block;font-size:13px;color:#acb7b6}
+#entryStatus:not(:empty){margin-top:12px;color:#ffdab2;font-size:14px}
+.campusSummary{padding:20px;margin:0 0 20px;background:linear-gradient(115deg,#162922,#101514);border:1px solid #304a41;border-radius:21px}
+.campusSummary strong{color:#b5f2da;display:flex;align-items:center;gap:9px}
+.campusSummary small{font-size:13px;color:#b1c5bf}
+.campusMetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.campusMetrics button{display:grid;text-align:left;justify-content:start;gap:6px;white-space:normal;border:1px solid #ffffff20;background:#ffffff06;border-radius:14px;padding:16px;color:white}
+.campusMetrics button:hover,.gateCard #srmEntry:hover{background:#ffffff12}
+.campusMetrics span{font-size:14px;color:#bdcec7}.campusMetrics b{font-size:21px}
+@media(max-width:640px){.campusMetrics{grid-template-columns:1fr}.campusMetrics button{display:flex;justify-content:space-between;padding:12px}.campusMetrics b{font-size:16px}.campusSummary{padding:14px}}
+.campusExtras,.scanSwitch,.scanConfirm{display:flex;align-items:center;gap:10px}
+.campusExtras{justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+.campusExtras a{font-size:14px;color:#c5dfd6;text-underline-offset:4px}
+#academicReader{margin-top:12px;min-width:0}
+#academicReader p,#scanNotice{font-size:14px;line-height:1.5;margin:0}
+.scanSwitch button{flex:1;padding:10px 5px}
+.scanSwitch button[aria-pressed=true]{background:#b3f5dd;color:#10261e}
+.scanSelect{border:1px dashed #6f9e8c;border-radius:14px;padding:13px;cursor:pointer}
+.scanSelect input{display:block;max-width:100%;font-size:14px;margin:7px 0 0}
+#scanThumb{max-width:100%;max-height:230px;object-fit:contain;border-radius:9px}
+#scanLines{font:16px/1.6 monospace;width:100%;min-height:100px;padding:10px;margin:8px 0}
+#scanChanges{padding:12px;background:#192a24;color:#d4f9ea;border-radius:12px;margin:10px 0;font-size:14px}
+#scanReview .scanConfirm{display:flex;flex-direction:row;align-items:center;font-size:14px}
+#checkedScan{width:20px;height:20px;flex:none}
+#saveScan{margin-top:14px;width:100%}#saveScan:disabled{opacity:.45}
+#academicReader [hidden]{display:none}
+.trackStart{margin:0 0 18px;background:linear-gradient(118deg,#182e26,#101615);border:1px solid #375547}
+.trackStart h2,.trackStart p{margin:0}.trackStart small a{color:#a7ecd3;text-underline-offset:4px}
+.trackStart .tools{flex-wrap:wrap}

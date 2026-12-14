@@ -53,42 +53,28 @@ let user=null,model,page=0,session=null
 const titles=['Dashboard','Weekly planner','Practice','Quiz progress','Notebook','Model lab','Preferences','Practice session','Study room','Google Classroom','My subjects','Practice library','Skills & courses']
 const navIcons=['LayoutDashboard','CalendarDays','ListChecks','ChartNoAxesCombined','NotebookPen','BrainCircuit','Settings','ListChecks','BookOpen','Layers','BookOpen','Cpu','Target']
 function fresh(name){return {name,goal:10,events:[],notes:[],saved:[],plan:newPlan()}}
-function message(text){$('notice').textContent=text}
-let sampleCode=''
-function newChallenge(){
- sampleCode=String(1000+crypto.getRandomValues(new Uint16Array(1))[0]%9000)
- $('captchaDigits').textContent=sampleCode
- $('captchaTry').value=''
- $('captchaNote').textContent=''
-}
-function tryGate(e){
- e.preventDefault()
- if(!reviewMode)return
- if($('captchaTry').value!==sampleCode){$('captchaNote').textContent='That code didn’t match. Try again or refresh the code.';$('captchaTry').select();return}
- startReview()
+function message(text){if(document.body.className==='welcome'&&$('entryStatus')){$('entryStatus').textContent=text;return}$('notice').textContent=text}
+function signIntoLearnwise(){
+ if(reviewMode){startReview();return}
+ if(!authClient||authorising)return
+ message('')
+ authClient.requestAccessToken({prompt:'select_account'})
 }
 function welcome(){
  document.body.className='welcome'
  $('top').innerHTML='<div class="brand">'+icon('Layers')+'Learnwise</div><small class="gateBadge">'+(reviewMode?'Interactive preview':'Student workspace')+'</small>'
  $('view').innerHTML=`<div class="loginGrid"><section class="introGate">
  <div class="gateBadge">Campus edition</div><h1>Your semester,<br><em>in one place.</em></h1>
- <p>Plan around classes, track attendance and practise with your course PDFs.</p>
+ <p>Plan your free periods, organise assignments and practise with your course PDFs.</p>
  ${bookArt()}</section>
  <section class="gateCard"><h2>Welcome back</h2>
- <p>Open your personal study dashboard.</p>
- <button id="googleLogin" ${reviewMode?'onclick="startReview()"':'disabled onclick="authClient.requestAccessToken({prompt: &quot;select_account&quot;})"'}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12.3c0-.8-.1-1.6-.2-2.3H12v4h5.6a5.8 5.8 0 0 1-5.6 4A6 6 0 1 1 16 7.5l3-3A10.2 10.2 0 1 0 12 22.2c6 0 10-4.2 10-9.9Z"/></svg>Continue with Google</button>
- ${reviewMode?'<small class="gateHint">Opens a sample dashboard without signing in.</small>':googleClientId?'':'<small>Google sign-in needs configuration.</small>'}
- <div class="gateRule">or</div>
- <div class="gateSchool">${icon('BookOpen')}<h3>SRM AP Student Portal</h3>${reviewMode?'<small>Demo</small>':''}</div>
- ${reviewMode?`<form onsubmit="tryGate(event)" autocomplete="off"><p>Sample details only. Your real password stays on SRM’s website.</p>
- <div class="gateFields"><div>Portal username<div class="dummy">student.demo</div></div><div>Password<div class="dummy">••••••••••</div></div></div>
- <label for="captchaTry">CAPTCHA</label>
- <div class="gateCode"><output id="captchaDigits" aria-live="polite"></output><button type="button" title="New code" aria-label="Refresh CAPTCHA" onclick="newChallenge()">${icon('RotateCcw')}</button><input id="captchaTry" placeholder="Enter code" inputmode="numeric" autocomplete="off" required pattern="[0-9]{4}" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div>
- <div id="captchaNote" role="alert"></div><button class="gateGo">Preview portal access ${icon('ArrowRight')}</button></form>`:'<p>Use your university username, password and CAPTCHA on the SRM AP website. This opens separately from Learnwise.</p>'}
- <a rel="noopener noreferrer" target="_blank" class="officialGate" href="${schoolPortal}">Open official SRM AP portal ↗</a>
+ <p>Choose the Google account you use for Classroom.</p>
+ <button id="googleLogin" ${reviewMode?'':'disabled'} onclick="signIntoLearnwise()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12.3c0-.8-.1-1.6-.2-2.3H12v4h5.6a5.8 5.8 0 0 1-5.6 4A6 6 0 1 1 16 7.5l3-3A10.2 10.2 0 1 0 12 22.2c6 0 10-4.2 10-9.9Z"/></svg>Continue with Google</button>
+ <div class="entryNote"><strong>${reviewMode?'Preview · Sample student':'Inside Learnwise'}</strong><p>${reviewMode?'Explore a sample planner without signing in. Your Academic Tracker starts empty.':'Your Classroom subjects and Drive planner load after Google consent.'}</p>
+ <small>Academic tracking is optional. You choose which records to save.</small></div>
+ <div id="entryStatus" role="alert">${!reviewMode&&!googleClientId?'Google sign-in is not configured.':''}</div>
  </section></div>`
- if(reviewMode)newChallenge()
- else loadGoogle()
+ if(!reviewMode)loadGoogle()
 }
 function enter(profile){
  if(!googleUser)return

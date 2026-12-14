@@ -1,7 +1,7 @@
 titles.push('My campus','Grades & targets','Career','Study groups','Feedback','Owner overview')
 const hx=escapeHtml
 const jump=(txt,i)=>button(txt,'go('+i+')')
-visibleMenu=()=>[[0,'LayoutDashboard','Dashboard'],[1,'CalendarDays','Planner'],[17,'Layers','My campus'],[13,'ChartNoAxesCombined','Semester'],[18,'Trophy','Grades & targets'],menuUI[2],[14,'ListChecks','Exam centre'],[16,'Sparkles','Ask Learnwise'],menuUI[5],menuUI[3],[19,'Target','Career'],[20,'Radio','Study groups'],[15,'Timer','Recharge'],menuUI[4],menuUI[6],menuUI[7],menuUI[8],[21,'CircleHelp','Feedback'],...(reviewMode||isManager?[[22,'SlidersHorizontal','Owner preview']]:[])]
+visibleMenu=()=>[[0,'LayoutDashboard','Dashboard'],[1,'CalendarDays','Planner'],[17,'Layers','My campus'],[13,'ChartNoAxesCombined','Academic Tracker'],menuUI[2],[14,'ListChecks','Exam centre'],[16,'Sparkles','Ask Learnwise'],menuUI[5],menuUI[3],[19,'Target','Career'],[20,'Radio','Study groups'],[15,'Timer','Recharge'],menuUI[4],menuUI[6],menuUI[7],menuUI[8],[21,'CircleHelp','Feedback'],...(reviewMode||isManager?[[22,'SlidersHorizontal','Owner preview']]:[])]
 let isManager=false
 const recordsHub=()=>user.hub??={events:[],career:[],teams:[],faculty:[],rooms:[]}
 const daysUntil=d=>Math.round((Date.parse(d)-Date.parse(todayKey()))/86400000)
@@ -21,8 +21,8 @@ function bellText(){
  return hx(b.c.name)+' · '+(b.left<=0?'Now until '+asTime(b.c.end):b.left<60?'in '+b.left+' min':weekdays[weekDay(b.date)]+' '+asTime(b.c.start))
 }
 uniLinks=()=>{
- const e=coming().find(x=>x.kind==='Exam'),t=term(),held=t?.rows.reduce((n,x)=>n+x.held,0)
- return '<section class="signals">'+[['CalendarDays','Class schedule',bellText(),17],['ChartNoAxesCombined','Attendance',held?(100*t.rows.reduce((n,x)=>n+x.attended,0)/held).toFixed(1)+'% · '+hx(t.name):'Record attendance',13],['ListChecks','Next exam',e?hx(e.title)+' · '+daysUntil(e.date)+'d':'Add exam date',17],['BrainCircuit','Exam centre','Create mock test',14]].map(([ic,n,v,i])=>button(icon(ic)+'<span><small>'+n+'</small><b '+(i===17&&ic==='CalendarDays'?'id="bellLive"':'')+'>'+v+'</b></span>','go('+i+')')).join('')+'</section>'
+ const e=coming().find(x=>x.kind==='Exam')
+ return '<section class="signals">'+[['CalendarDays','Class schedule',bellText(),17],['ChartNoAxesCombined','Academic Tracker','Open tracker',13],['ListChecks','Next exam',e?hx(e.title)+' · '+daysUntil(e.date)+'d':'Add exam date',17],['BrainCircuit','Exam centre','Create mock test',14]].map(([ic,n,v,i])=>button(icon(ic)+'<span><small>'+n+'</small><b '+(i===17&&ic==='CalendarDays'?'id="bellLive"':'')+'>'+v+'</b></span>','go('+i+')')).join('')+'</section>'
 }
 const panel=(name,body)=>'<section class="card stack hubPanel"><h2>'+name+'</h2>'+body+'</section>'
 const fld=(label,id,v='',type='text',extra='')=>`<label>${label}<input required type="${type}" id="${id}" value="${hx(v)}" maxlength="140" ${extra}></label>`
@@ -63,11 +63,48 @@ function suggestHub(k,i){
  if(x.start){focusDay=x.date;slotForm(x.start,x.end,-1,targets().length);$('note').value=x.title+' · '+x.detail;return}
  proposeStudy(x.title+' '+x.detail,x.date)
 }
+function openCampusImport(){
+ if(!googleUser||!term())return
+ dialogBox('Import semester records',`<div class="stack"><p>Upload a JSON file for ${hx(term().name)}. Review the changes before saving to your planner.</p><label>Attendance and course grades<input type="file" accept=".json" onchange="readCampusImport(this)"></label>
+ <details><summary>File format</summary><p>Include either or both lists. Match attendance by course code and grades by title. Grade points range from 0 to 10.</p><code style="overflow-wrap:anywhere">{"attendance":[{"subject_code":"ECE303","present":18,"classes_conducted":22}],"grades":[{"title":"ECE303","credit":4,"point":8}]}</code></details><div id="reviewCampus" role="status"></div></div>`)
+}
+function campusRecords(raw){
+ const rows=Array.isArray(raw)?schoolRows(raw):raw.attendance===undefined?[]:schoolRows(raw.attendance)
+ const grades=raw.grades===undefined?[]:raw.grades
+ if(!Array.isArray(grades)||grades.length>100||(!rows.length&&!grades.length))throw Error()
+ const seen=new Set()
+ return {rows,grades:grades.map(x=>{
+ const title=typeof x.title==='string'?x.title.trim():'',credit=x.credit,point=x.point
+ if(!title||title.length>80||seen.has(title)||!Number.isFinite(credit)||credit<=0||credit>30||!Number.isFinite(point)||point<0||point>10)throw Error()
+ seen.add(title);return {title,credit,point}
+ })}
+}
+async function readCampusImport(el){
+ const t=term(),out=$('reviewCampus'),file=el.files[0]
+ if(!googleUser||!t||!file)return
+ out.textContent='Reading records…'
+ try{
+ if(file.size>300000)throw Error()
+ const data=campusRecords(JSON.parse(await file.text()))
+ if(el.files[0]!==file||term()!==t)return
+ const merge=(old,list,key)=>[...new Map([...(old||[]),...list].map(x=>[x[key],x])).values()]
+ out.innerHTML=data.rows.map(x=>'<p>'+hx(x.code)+' · '+x.attended+'/'+x.held+' classes</p>').join('')+data.grades.map(x=>'<p>'+hx(x.title)+' · '+x.point+'/10 · '+x.credit+' credits</p>').join('')+'<p>Matching entries will be updated. All other records stay unchanged.</p><button id="applyCampus" class="primary">Save to semester</button>'
+ $('applyCampus').onclick=()=>{
+ if(!googleUser||term()!==t||el.files[0]!==file)return
+ t.rows=merge(t.rows,data.rows,'code');t.grades=merge(t.grades,data.grades,'title');saveHub()
+ }
+ }catch{if(el.files[0]===file)out.textContent='Check the file format, unique course codes, grades and counts. Limit 300 KB.'}
+}
 function campusWindow(){
- return '<div class="stack">'+panel('Class schedule','<h3 id="bellLive">'+bellText()+'</h3><div class="tools">'+jump('Weekly planner',1)+jump('Attendance & portal',13)+jump('Course resources',10)+'</div><small>Class countdown uses your timetable and recorded holidays. Check changes with your department.</small>')+'<div class="pair">'+panel('Academic calendar',hubList('events'))+'<div class="stack">'+panel('Faculty directory','<small>Your saved course contacts</small>'+hubList('faculty'))+panel('Study spaces','<small>Manually recorded availability. Confirm before travelling.</small>'+hubList('rooms'))+'</div></div></div>'
+ return '<div class="stack">'+panel('Class schedule','<h3 id="bellLive">'+bellText()+'</h3><div class="tools">'+jump('Weekly planner',1)+jump('Academic Tracker',13)+jump('Course resources',10)+'</div><small>Class countdown uses your timetable and recorded holidays. Check changes with your department.</small>')+'<div class="pair">'+panel('Academic calendar',hubList('events'))+'<div class="stack">'+panel('Faculty directory','<small>Your saved course contacts</small>'+hubList('faculty'))+panel('Study spaces','<small>Manually recorded availability. Confirm before travelling.</small>'+hubList('rooms'))+'</div></div></div>'
 }
 function unifiedTerm(){
- return '<div class="tools">'+button('Simulate attendance','simulateHub()','primary')+jump('Grades & targets',18)+'</div>'+semesterPage()
+ const t=term(),hasData=t&&(t.rows.length||t.grades?.length||t.marks?.length)
+ return `<section class="card stack trackStart"><div class="eyebrow">Optional · Personal records</div>
+ <h2>${hasData?'Your saved records':'No academic records yet'}</h2>
+ <p>${hasData?'Estimates use only the records you saved.':'Attendance and GPA stay blank until you add records.'} Learnwise doesn’t pull data from the university portal.</p>
+ <div class="tools">${t?button('Import screenshot','academicScan()','primary')+button('Import JSON','openCampusImport()')+jump('Grades & targets',18)+(t.rows.length?button('Simulate attendance','simulateHub()'):''):button('Set up semester','editTerm(true)','primary')}</div>
+ <small>${reviewMode?'Preview only · Refresh to clear changes.':'Review your records before saving to your private planner.'} ${srmEligible?'<a href="'+schoolPortal+'" target="_blank" rel="noopener noreferrer">Official SRM portal ↗</a>':''}</small></section>`+semesterPage()
 }
 function simulateHub(){
  const rows=term()?.rows
@@ -88,9 +125,9 @@ function gradeWindow(){
  if(!t)return panel('Start with a semester',jump('Set semester dates',13))
  const s=gradeStats(t),all=termList().map(gradeStats),cr=all.reduce((n,x)=>n+x.cr,0),pts=all.reduce((n,x)=>n+x.pts,0)
  return `<div class="stack"><div class="tools">${termList().map((x,i)=>button(hx(x.name),'selectedTerm='+i+';render()',t===x?'primary':'outline')).join('')}${jump('Manage semesters',13)}</div>
- <section class="card campusPanel stack"><div class="eyebrow">${hx(t.name)} · Grade projection</div><div class="metricsUni"><div><b>${s.avg}</b>Semester GPA</div><div><b>${cr?(pts/cr).toFixed(2):'—'}</b>CGPA across entries</div><div><b>${s.cr}</b>Semester credits</div></div><small>Credit-weighted estimates on a 10-point scale. Enter each course once. Internal assessments are tracked separately.</small></section>
+ ${s.cr?`<section class="card campusPanel stack"><div class="eyebrow">${hx(t.name)} · Grade projection</div><div class="metricsUni"><div><b>${s.avg}</b>Semester GPA</div><div><b>${cr?(pts/cr).toFixed(2):'—'}</b>CGPA across entries</div><div><b>${s.cr}</b>Semester credits</div></div><small>Credit-weighted estimates on a 10-point scale. Enter each course once. Internal assessments are tracked separately.</small></section>`:'<section class="card stack"><h2>No grades saved</h2><p>Add a course with credits and grade points to calculate your GPA.</p></section>'}
  <div class="pair">${panel('Course results',button('+ Course','editGrade(false)')+gradeRows(false))+panel('Internal assessments',button('+ Assessment','editGrade(true)')+gradeRows(true))}</div>
- ${panel('Semester comparison',termList().map(x=>'<div class="hubLine"><b>'+hx(x.name)+' · '+gradeStats(x).avg+'</b>'+track(Number(gradeStats(x).avg)/10||0)+'</div>').join(''))}</div>`
+ ${cr?panel('Semester comparison',termList().filter(x=>gradeStats(x).cr).map(x=>'<div class="hubLine"><b>'+hx(x.name)+' · '+gradeStats(x).avg+'</b>'+track(Number(gradeStats(x).avg)/10||0)+'</div>').join('')):''}</div>`
 }
 function gradeRows(a){
  return (term()[a?'marks':'grades']||[]).map((r,i)=>`<div class="hubLine"><div class="barUI"><strong>${hx(r.title)}</strong><b>${r.point} ${a?'/ '+r.credit:'pts · '+r.credit+' cr'}</b></div>${track(r.point/(a?r.credit:10))}<div class="tools">${link('Edit','editGrade('+a+','+i+')')+link('Remove','dropGrade('+a+','+i+')')}</div></div>`).join('')
@@ -167,7 +204,7 @@ answerUni=q=>{
  }
  if(/next class/i.test(q))return bellText().replaceAll('&amp;','&')
  if(/exam date|upcoming|next exam/i.test(q))return coming().filter(x=>x.kind==='Exam').map(x=>x.title+' · '+x.date).join('\n')||'No upcoming exams recorded.'
- if(/gpa/i.test(q))return term()?'Semester GPA estimate · '+gradeStats(term()).avg:'Add a semester and grades first.'
+ if(/gpa/i.test(q))return term()?.grades?.length?'Semester GPA estimate · '+gradeStats(term()).avg:'Add a semester and grades first.'
  if(/recommend|should i study|prepare a|revision plan|suggest/i.test(q))return adviseHub(q,coming().find(x=>x.kind==='Exam')?.date).map(x=>prettyDate(x.date)+' · '+times(x)+' · '+(targets()[x.index]?.name||'Personal')).join('\n')||'No suitable study periods before the next exam. Check Planner.'
  return basicAnswer(q)
 }
@@ -282,3 +319,114 @@ function mountLive(){
 }
 if(document.querySelector)setInterval(()=>{if(!document.hidden&&user&&(focusEnd||page===7||page===15||page===17||page===0))tickHub()},1000)
 welcome()
+
+// Read cropped, English course tables in a local worker. Nothing is written until confirmation.
+function academicScan(){
+ if(!googleUser||!term())return
+ const target=term()
+ dialogBox('Import screenshot',`<section id="academicReader" class="stack">
+ <small>${hx(target.name)} · Processed on this device</small>
+ <div class="scanSwitch"><button id="attMode" aria-pressed="true">Attendance</button><button id="gradeMode" aria-pressed="false">Grades</button></div>
+ <p id="scanGuide"></p>
+ <label class="scanSelect">Choose screenshot<input type="file" id="academicFile" accept="image/jpeg,image/png,image/webp"></label>
+
+ <img id="scanThumb" hidden alt="Screenshot for comparison">
+ <div id="scanNotice" role="status"></div>
+ <div id="scanReview" hidden><label id="scanLabel" for="scanLines"></label><textarea id="scanLines" spellcheck="false"></textarea>
+ <small>Correct any errors or delete unwanted lines. Matching records will be updated.</small>
+ <div id="scanChanges"></div>
+ <label class="scanConfirm"><input type="checkbox" id="checkedScan"> I checked every row against the screenshot.</label>
+ <button id="saveScan" class="primary" disabled>${reviewMode?'Apply to preview':'Save to semester'}</button></div>
+ </section>`)
+ const root=$('academicReader'),q=id=>root.querySelector('#'+id)
+ let grades=false,revision=0,worker,updates
+ const active=rev=>rev===revision&&root.isConnected&&$('modal').open&&googleUser&&target===term()
+ function stop(){
+ revision++
+ if(worker){worker.terminate();worker=null}
+ }
+ $('modal').addEventListener('close',stop,{once:true})
+ const status=msg=>q('scanNotice').textContent=msg
+ function reset(g){
+ stop();grades=g;updates=null
+ q('attMode').setAttribute('aria-pressed',String(!g));q('gradeMode').setAttribute('aria-pressed',String(g))
+ q('scanGuide').textContent='Crop to the course table. '+(g?'Use course code, credits and numeric grade points out of 10.':'Use course code, classes attended and total classes, in that order.')+' PNG, JPEG or WebP up to 8 MB.'
+ q('scanLabel').textContent=g?'Course / credits / points  ·  ECE303 4 9':'Course / attended / total  ·  ECE303 18 22'
+ q('academicFile').value='';q('scanThumb').hidden=true;q('scanThumb').removeAttribute('src');q('scanReview').hidden=true;status('')
+ }
+ q('attMode').onclick=()=>reset(false);q('gradeMode').onclick=()=>reset(true)
+ reset(false)
+ function review(){
+ q('checkedScan').checked=false;q('saveScan').disabled=true;updates=null
+ const lines=q('scanLines').value.trim().split(/\n/).filter(l=>l.trim())
+ const dest=q('scanChanges')
+ if(!lines.length){dest.textContent='Add a row to continue.';return}
+ try{
+ const parsed=lines.map((line,i)=>{
+ const match=line.trim().toUpperCase().match(/^([A-Z]{2,8}[- ]?\d{2,5}[A-Z]?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)$/)
+ if(!match)throw Error('Check row '+(i+1))
+ const code=match[1].replace(/[- ]/g,''),a=+match[2],b=+match[3]
+ if(!grades&&(!Number.isInteger(a)||!Number.isInteger(b)||a>b||b>99999))throw Error('Check attendance on row '+(i+1))
+ if(grades&&(a<=0||a>30||b>10))throw Error('Check credits and points on row '+(i+1))
+ const course=user.plan.courses.find(x=>String(x.id).toUpperCase()===code||String(x.name).toUpperCase().replace(/[ -]/g,'').includes(code))
+ const prev=grades?(target.grades||[]).find(r=>r.title.toUpperCase()===code||r.title===course?.name):target.rows.find(r=>r.code.toUpperCase()===code)
+ const item=grades?{title:prev?.title||code,credit:a,point:b}:{code:prev?.code||code,name:prev?.name||course?.name||code,attended:a,held:b}
+ const value=r=>grades?r.point+' pts × '+r.credit+' cr':r.attended+'/'+r.held
+ return {item,prev,text:code+' · '+(prev?value(prev)+' → ':'New · ')+value(item)}
+ })
+ if(parsed.length>100||new Set(parsed.map(r=>r.item.title||r.item.code)).size!==parsed.length)throw Error('Use up to 100 unique courses.')
+ dest.innerHTML=parsed.map(r=>'<div>'+hx(r.text)+'</div>').join('')
+ updates=parsed
+ }catch(e){dest.textContent=e.message}
+ }
+ q('scanLines').oninput=review
+ q('checkedScan').onchange=()=>q('saveScan').disabled=!(updates&&q('checkedScan').checked)
+ q('saveScan').onclick=()=>{
+ if(!active(revision)||!updates||!q('checkedScan').checked)return
+ const list=grades?(target.grades??=[]):target.rows
+ for(const change of updates)if(change.prev)Object.assign(change.prev,change.item);else list.push(change.item)
+ const count=updates.length
+ stop();saveHub();message(count+' course records applied'+(reviewMode?' to the preview.':'.'))
+ }
+ async function read(file){
+ reset(grades)
+ const rev=revision
+ status('Preparing screenshot…')
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
+ try{
+ if(file.size>8388608||!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error()
+ const bmp=await createImageBitmap(file)
+ if(!active(rev)){bmp.close();return}
+ const scale=Math.min(2,2200/bmp.width,3200/bmp.height)
+ canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(bmp.height*scale)
+ ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bmp,0,0,canvas.width,canvas.height);bmp.close()
+ q('scanThumb').src=canvas.toDataURL();q('scanThumb').hidden=false
+ }catch{if(active(rev))status('Choose a readable PNG, JPEG or WebP under 8 MB.');return}
+ status('Reading on this device. The first scan downloads the English reader…')
+ let engine
+ try{
+ if(!window.Tesseract)await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/ocr/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})
+ if(!active(rev))return
+ const base=location.origin+'/ocr/'
+ engine=await Tesseract.createWorker('eng',1,{workerPath:base+'worker.min.js',corePath:base+'tesseract-core-lstm.wasm.js',langPath:base.slice(0,-1),cacheMethod:'none',errorHandler:()=>{}})
+ if(!active(rev))return
+ worker=engine
+ await engine.setParameters({tessedit_pageseg_mode:'6'})
+ const {data}=await engine.recognize(canvas)
+ if(!active(rev))return
+ const rows=[]
+ for(const line of data.text.toUpperCase().split(/\n/)){
+ const m=line.match(/\b([A-Z]{2,8}[ -]?\d{2,5}[A-Z]?)\b(.*)/)
+ if(!m)continue
+ const values=m[2].replace(/\d+(?:\.\d+)?\s*%/g,'').match(/\d+(?:\.\d+)?/g)||[]
+ rows.push(m[1].replace(/[- ]/g,'')+' '+(values.length===2?values.join(' '):'? ?'))
+ }
+ q('scanLines').value=rows.join('\n')
+ status(rows.length?rows.length+' candidate rows. Check for missing courses and column order.':'No course codes detected. Enter rows below or try a closer crop.')
+ }catch{if(!active(rev))return;q('scanLines').value='';status('Reader unavailable. Enter rows from the screenshot below.')}
+ finally{if(engine&&worker===engine)worker=null;if(engine)engine.terminate()}
+ if(active(rev)){q('scanReview').hidden=false;review()}
+ }
+ q('academicFile').onchange=e=>{const f=e.target.files[0];if(f)read(f)}
+
+}

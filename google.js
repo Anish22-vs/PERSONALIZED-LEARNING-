@@ -160,7 +160,7 @@ async function fetchCourses(){
  try{
   const classes=await pages('','courses',{studentId:'me',courseStates:'ACTIVE'})
   available=classes.map(c=>({id:String(c.id),name:c.name,section:c.section||'',link:c.alternateLink||''}))
-  if(!user.plan.courses.length){if(available.length&&page===0&&!trail.length&&!$('modal').open)go(9);else if(page===9)render();return}
+  if(!user.plan.courses.length){if((page===9||page===13)&&!$('modal').open)render();return}
   await refreshMaterials()
  }catch(e){message('Classroom: '+e.message)}
 }

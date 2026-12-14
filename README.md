@@ -9,27 +9,35 @@ Select a gap in your timetable, open the relevant unit PDF and start a short qui
 
 ## Dashboard
 
-![Learnwise dashboard showing a study task, attendance, an upcoming exam and the weekly planner](docs/screenshots/dashboard.webp)
+![Learnwise dashboard showing a study task, the optional Academic Tracker, an upcoming exam and the weekly planner](docs/screenshots/dashboard.webp)
 
-All screenshots use a fictional account with simulated Google services. New students choose their own subjects. Sample grades and attendance are illustrative.
+All screenshots use a fictional account with simulated Google services. New students choose their own subjects. Academic records start empty. The screenshot review below uses a synthetic course table.
 
 ## Campus tools
 
 | Feature | What the student can do |
 | --- | --- |
 | My campus | Check the next class, record exam dates and holidays, and save faculty contacts and room availability. |
-| Semester | Record attendance and simulate how attending or missing classes affects a personal target. |
+| Academic Tracker | Review attendance and grades from screenshots, import JSON or enter records manually. Estimate how future classes affect a personal attendance target. |
 | Grades & targets | Track internal assessments separately from credit-weighted semester and cumulative GPA estimates. |
 | Exam centre | Import selected PDFs, choose units, run a timed quiz or print a practice paper. |
 | Ask Learnwise | Find a passage, check assignments, or review suggested study sessions before booking one. |
 | Career and study groups | Track applications and milestones, plan meetings and share a copy of one project item. |
 | Recharge | Start a focus timer or take a short break with a pattern game, reaction test or number puzzle. |
 
-### Grades and attendance
+### Optional Academic Tracker
 
-![Semester grade points, credits and internal assessments](docs/screenshots/grades.webp)
+Sign in with Google and choose **Dashboard → Academic Tracker**. Create a semester, then choose **Import screenshot**. You can use Classroom, Drive and the planner without setting up the tracker.
 
-![Attendance totals and progress toward the student’s target](docs/screenshots/semester.webp)
+![Academic Tracker before a student adds records](docs/screenshots/tracker.webp)
+
+1. Choose attendance or grades and crop the screenshot to the relevant English course table.
+2. For attendance, use course code, classes attended and total classes. For grades, use course code, credits and numeric points out of ten.
+3. Check the extracted rows against the screenshot. Correct any errors, remove unwanted rows and confirm before saving.
+
+![Review of two attendance rows extracted from a synthetic screenshot before saving](docs/screenshots/review.webp)
+
+Tesseract.js processes the image in the browser. The screenshot stays on the device. Confirmed values are stored with the private Drive planner. Unusual layouts, extra columns and letter grades may require manual entry.
 
 ### Exam centre
 
@@ -37,12 +45,12 @@ All screenshots use a fictional account with simulated Google services. New stud
 
 ### Study assistant
 
-![The assistant answering a question from the student's sample attendance records](docs/screenshots/assistant.webp)
+![The study assistant showing an upcoming assignment from a sample course](docs/screenshots/assistant.webp)
 
 ## Data sources and limits
 
-- **Campus records.** Learnwise is independent of SRM AP. The portal opens separately. Students enter records themselves. Eligible Google accounts can import attendance JSON in Semester. A verified university email and hosted domain do not establish active enrollment. Learnwise does not collect portal passwords, solve university CAPTCHAs or sync official grades.
-- **Attendance.** Calculations use raw counts and a personal target. Confirm eligibility and special allowances with the university. The importer accepts a JSON array such as `[{"subject_code":"ECE303","subject_name":"Microprocessors","present":18,"classes_conducted":22}]`.
+- **Campus records.** Learnwise is independent of SRM AP. Eligible university Google accounts see an optional link to the official portal. Learnwise does not receive portal credentials or automatically retrieve academic records.
+- **Attendance.** Calculations use raw counts and a personal target. Confirm eligibility and special allowances with the university. For JSON import, use an attendance array such as `[{"subject_code":"ECE303","subject_name":"Microprocessors","present":18,"classes_conducted":22}]`.
 - **Study assistant.** Local keyword matching retrieves notes and planner entries. Optional explanations require an available on-device browser model. Verify generated material against the cited source.
 - **Sharing.** An invitation link contains one item. Anyone with the link can read it. Recipients save independent copies. Feedback reports are downloaded locally and sent manually. The owner review screen is a demo for voluntarily imported reports.
 
@@ -152,7 +160,7 @@ For Vercel, set `GOOGLE_CLIENT_ID` in the project environment, authorize your HT
 | `planner.js`, `schedule.js`, `campus.js` | Timetable, available periods and tasks |
 | `google.js`, `config.js` | Google access and client configuration |
 | `course.js`, `study.js`, `engine.js`, `model.js` | Course material, practice and prediction |
-| `test.cjs`, `practice-test.cjs`, `isolation.cjs`, `hub-test.cjs`, `experiment.cjs` | Regression tests and model evaluation |
-| `build.cjs`, `vercel.json` | Static build and hosting settings |
+| `test.cjs`, `practice-test.cjs`, `isolation.cjs`, `entry-test.cjs`, `hub-test.cjs`, `experiment.cjs` | Regression tests and model evaluation |
+| `build.cjs`, `copy-ocr.cjs`, `vercel.json` | Static build and hosting settings |
 
 Lucide icon attribution is included in `LUCIDE-LICENSE`. The build includes the PDF.js license with its assets.
